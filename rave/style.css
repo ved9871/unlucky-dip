@@ -173,13 +173,14 @@ dialog.soon .x:hover{background:var(--ink);color:var(--yellow)}
 .wtf p.big{font-family:var(--display);font-size:1.5rem;line-height:1.15;text-transform:uppercase}
 @media (max-width:860px){.wtf .wrap{grid-template-columns:1fr}}
 .charities{background:var(--lime)}
-.charities ul{list-style:none;margin:0;padding:1.5rem var(--gut) 2rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;border-top:var(--rule)}
+.charities ul{list-style:none;margin:0;padding:1.5rem var(--gut) 2rem;display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;border-top:var(--rule)}
 /* each charity as a shop sign: its own logo on a white fascia with clear space round it, our awning underneath */
 .charities li{position:relative;display:grid;place-items:center;min-height:7.5rem;padding:1.1rem 1rem 2.1rem;border:var(--rule);background:var(--white);min-width:0;box-shadow:5px 5px 0 var(--ink)}
 .charities li img{display:block;width:auto;height:auto;max-width:100%;max-height:3.4rem;object-fit:contain}
 .charities li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.05rem;border-top:var(--rule);background:repeating-linear-gradient(90deg,var(--ink) 0 14px,var(--yellow) 14px 28px)}
 .charities .note{padding:1rem var(--gut);border-top:var(--rule);font-weight:700;background:var(--white);text-align:center}
-@media (max-width:900px){.charities ul{grid-template-columns:1fr 1fr}.charities li:last-child{grid-column:1/-1}}
+@media (max-width:1100px){.charities ul{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.charities ul{grid-template-columns:1fr 1fr}}
 .steps{background:var(--purple);color:var(--white)}
 .steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--rule);counter-reset:s}
 .steps li{padding:1.75rem;border-right:var(--rule);min-width:0;counter-increment:s}
@@ -518,3 +519,148 @@ body.ninja{--night:#150A38;background:var(--night);color:#f4f2ff;--rule:4px soli
 .yb-wallet .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
 @media (max-width:860px){.yb-wallet .wrap{grid-template-columns:1fr}}
 @media print{nav.main,footer,.wa,.yb-keep,.yb-tell,.yb-wallet,dialog{display:none!important}}
+
+/* ================= Version 7 (17 Nov 2026): Scott's voice notes of 8, 14 and 17 Nov ================= */
+
+/* home: the two-part claim, the weekly post, the third box on sale */
+.strip.two{grid-template-columns:1fr 1fr}
+.post-strip{border-top:var(--rule);background:var(--lime);padding:.9rem var(--gut);text-align:center;font-weight:700;text-wrap:balance}
+.post-strip b{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:1.3rem;letter-spacing:.04em;margin-right:.5rem}
+.tier li a{color:inherit;font-weight:900}
+
+/* order page: the snare, three sizes, the new optional questions, the cut-off */
+.order-head{display:grid;grid-template-columns:1fr auto;gap:1rem 3rem;align-items:end}
+.snare{display:block;width:clamp(220px,30vw,360px);height:auto;overflow:visible}
+.snare .stink{animation:stink 2.8s ease-in-out infinite alternate}
+.snare .fly{animation:buzz 1.7s ease-in-out infinite alternate}
+.snare .fly.two{animation-duration:2.3s;animation-delay:-1s}
+@keyframes stink{from{transform:translateY(8px);opacity:.35}to{transform:translateY(-6px);opacity:1}}
+@keyframes buzz{from{transform:translate(0,0)}50%{transform:translate(10px,-8px)}to{transform:translate(-8px,6px)}}
+@media (max-width:760px){.order-head{grid-template-columns:1fr}.snare{width:220px}}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt.purple{background:var(--purple);color:#fff}
+@media (max-width:900px){.opts.three{grid-template-columns:1fr}}
+.seg.ages span{display:grid;align-content:center;gap:.05rem;min-height:58px;padding:.35rem 1rem}
+.seg.ages b{font-weight:400}
+.seg.ages i{font-style:normal;font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:0;text-transform:none}
+.qs .lab em{font-style:normal;background:var(--pink);color:#fff;padding:.1rem .45rem;margin-left:.4rem}
+.qs .f:has(.lvls input:checked) .lab em{display:none}
+/* Scott, 8 Nov: the three harshness cards pulse slowly until one is picked */
+.lvls:not(:has(input:checked)) .lvl{animation:throb 2.4s ease-in-out infinite}
+.lvls:not(:has(input:checked)) .lvl.l2{animation-delay:.4s}
+.lvls:not(:has(input:checked)) .lvl.l3{animation-delay:.8s}
+@keyframes throb{0%,100%{transform:scale(1);box-shadow:0 0 0 0 var(--ink)}50%{transform:scale(1.03);box-shadow:0 0 0 5px var(--ink)}}
+.qs .keepout{margin:.3rem 0 0;font-size:.84rem;font-weight:600}
+.keepout a{font-weight:900}
+.postday{margin:0;padding:.9rem 1.1rem;border:var(--rule);background:var(--lime);font-weight:700}
+.postday b{font-family:var(--poster);font-weight:400;text-transform:uppercase;font-size:1.2rem;letter-spacing:.04em;margin-right:.4rem}
+@media (prefers-reduced-motion:reduce){.snare *,.lvls .lvl{animation:none!important}}
+
+/* ---- Not So Shite, calmer (Scott, 14 Nov): mostly white, yellow as the one accent, thinner lines, no stickers.
+   It should look more normal than the rest of the site, so the named shops are not put off and our own pages feel louder. ---- */
+.plain .nss-hero,.plain .nss-own,.plain .nss-bar,.plain .nss-grid,.plain .nss-how,.plain .pp{--rule:2px solid var(--ink)}
+.plain .nss-hero{background:var(--white)}
+.plain .nss-hero .wrap{padding-block:clamp(2rem,5vw,3.5rem)}
+.plain .nss-hero h1{font-size:clamp(3rem,8vw,6rem)}
+.plain .nss-hero h1 span{background:none;color:inherit;padding:0;margin:0;transform:none;box-shadow:inset 0 -.16em 0 var(--yellow)}
+.plain .nss-stamp{display:none}
+.plain .nss-own{background:var(--white);padding:1.1rem var(--gut)}
+.plain .nss-own p{margin:0 auto;max-width:var(--max);padding:.3rem 0 .3rem 1rem;border-left:6px solid var(--yellow);text-align:left;font-family:var(--body);font-weight:700;font-size:1.1rem;line-height:1.4}
+.plain .nss-bar{background:var(--white);color:var(--ink)}
+.plain .chip{border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-family:var(--body);font-weight:800;font-size:.9rem;letter-spacing:.01em;text-transform:none}
+.plain .chip:hover{background:var(--yellow);border-color:var(--ink);color:var(--ink)}
+.plain .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.plain .nss-grid .eg{border-width:2px}
+.plain .prod{border:2px solid var(--ink)}
+.plain .prod:hover{transform:none;box-shadow:0 0 0 2px var(--ink)}
+.plain .prod .art,.plain .pp-art{background:#F5F4EE}
+.plain .prod h3{font-size:1.4rem}
+.plain .prod .btn{background:var(--white);color:var(--ink);border:2px solid var(--ink)}
+.plain .prod .btn:hover{background:var(--yellow);color:var(--ink)}
+.plain .nss-how article,.plain .nss-how article:last-child{background:var(--white);color:var(--ink)}
+.plain .nss-how h2{font-size:1.7rem}
+.plain .nss-how .btn{background:var(--ink);color:var(--white)}
+.plain .nss-how .btn:hover{background:var(--yellow);color:var(--ink)}
+.plain .ninja-strip{background:var(--white);color:var(--ink);border-top:2px solid var(--ink)}
+.plain .ninja-strip b,.plain .ninja-strip:hover b{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.2em}
+.plain .pp-art{box-shadow:none}
+.plain .pp-info h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.plain .why li::before{background:var(--yellow)}
+.plain .btn.big{background:var(--ink);color:var(--white)}
+.plain .btn.big:hover{background:var(--yellow);color:var(--ink)}
+@media (max-width:720px){.plain .prod h3{font-size:1.15rem}}
+
+/* ---- after the scan: the lucky dip (17 Nov: more movement, more random). One item at a time,
+   pulled out in a random order, from a random side, at a random tilt. Without JavaScript it is a plain list. ---- */
+.yb-items{overflow:hidden}
+.dip-stage{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.exhibit.e4 .no{background:var(--yellow)}
+.exhibit .excuse{margin:0;font-weight:600;font-size:1.08rem;max-width:44rem;border-top:3px solid var(--ink);padding-top:.7rem}
+.dip.js .dip-stage{gap:0;padding:14px 12px 24px}
+.dip.js .dip-stage::before,.dip.js .dip-stage::after{content:"";grid-area:1/1;border:var(--rule)}
+.dip.js .dip-stage::before{rotate:2.5deg;translate:10px 6px;background:var(--pink)}
+.dip.js .dip-stage::after{rotate:-3deg;translate:-8px 12px;background:var(--lime)}
+.dip.js .exhibit{grid-area:1/1;position:relative;z-index:1;visibility:hidden;touch-action:pan-y}
+.dip.js .exhibit.on{visibility:visible;rotate:var(--r,-1deg);animation:dipin .6s cubic-bezier(.2,1.3,.35,1) both}
+@keyframes dipin{from{translate:var(--fx,60vw) -30px;rotate:var(--fr,25deg);opacity:0}}
+.dip.rummage .dip-stage{animation:rummage .38s linear}
+@keyframes rummage{0%,100%{translate:0 0;rotate:0deg}20%{translate:-10px 4px;rotate:-1.5deg}40%{translate:9px -5px;rotate:1.5deg}60%{translate:-7px 3px;rotate:-1deg}80%{translate:6px -2px;rotate:1deg}}
+.dip.js .exhibit.on .meter i{animation:pop .3s both}
+.dip.js .exhibit.on .meter i:nth-of-type(1){animation-delay:.45s}.dip.js .exhibit.on .meter i:nth-of-type(2){animation-delay:.55s}
+.dip.js .exhibit.on .meter i:nth-of-type(3){animation-delay:.65s}.dip.js .exhibit.on .meter i:nth-of-type(4){animation-delay:.75s}
+.dip.js .exhibit.on .meter i:nth-of-type(5){animation-delay:.85s}
+@keyframes pop{from{scale:0}}
+.dip-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.4rem}
+.dip:not(.js) .dip-ctl{display:none}
+.dip-ctl .arrow{min-width:56px;min-height:56px;border:var(--rule);background:var(--white);color:var(--ink);font-size:1.5rem;font-weight:900;cursor:pointer}
+.dip-ctl .arrow:hover{background:var(--ink);color:var(--yellow)}
+.dip-ctl .btn{background:var(--pink);color:#fff;font-size:1.35rem;min-height:56px;padding:0 1.8rem}
+.dip-ctl .btn:hover{background:var(--ink);color:var(--yellow)}
+.dip-count{margin:0 0 0 auto;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+@media (prefers-reduced-motion:reduce){.dip.js .exhibit.on,.dip.rummage .dip-stage,.dip.js .exhibit.on .meter i{animation:none}}
+@media print{.dip-ctl{display:none}}
+.yb-tell .share .btn.back{background:var(--ink);color:var(--yellow)}
+.yb-tell .share .btn.back:hover{background:#fff;color:var(--ink)}
+.yb-wallet .soon-tag{display:inline-block;margin:1.1rem 0 0;background:var(--ink);color:var(--yellow);font-family:var(--poster);text-transform:uppercase;font-size:1.1rem;letter-spacing:.04em;padding:.3rem .7rem;transform:rotate(-3deg)}
+.yb-wallet li b{min-width:1.6rem}
+
+/* ---- The Absolute Shite Hall of Fame ---- */
+.hof-hero{background:var(--purple);color:#fff;border-bottom:var(--rule)}
+.hof-hero .wrap{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.hof-hero .eyebrow{color:var(--lime)}
+.hof-hero h1{font-size:clamp(4rem,14vw,10rem);line-height:.86}
+.hof-hero h1 span{color:var(--yellow)}
+.hof-hero .lede{max-width:38rem;font-size:1.2rem;font-weight:700;margin:1.4rem 0 0}
+.hof-board{background:var(--ink);color:#fff;border-bottom:var(--rule)}
+.hof-board .wrap{padding-block:2.5rem 3rem}
+.hof-board h2{font-size:clamp(4rem,12vw,8rem);color:var(--yellow);line-height:.9}
+.hof-board ol{list-style:none;margin:1.25rem 0 0;padding:0;border-top:3px solid #fff}
+.hof-board li{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr 2fr;gap:.3rem 1.5rem;align-items:baseline;padding:.9rem 0;border-bottom:3px solid #fff}
+.hof-board li span{font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;color:var(--lime)}
+.hof-board li b{font-family:var(--poster);font-weight:400;font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;line-height:1}
+.hof-board li i{font-style:normal;font-weight:600;opacity:.85}
+.hof-board .note{margin:1.25rem 0 0;font-weight:700;max-width:44rem}
+@media (max-width:760px){.hof-board li{grid-template-columns:1fr}}
+.hof-perks{display:grid;grid-template-columns:repeat(4,1fr)}
+.hof-perks article{padding:2rem clamp(1rem,2.5vw,1.75rem);border-right:var(--rule);min-width:0;background:var(--yellow)}
+.hof-perks article:nth-child(2){background:var(--lime)}
+.hof-perks article:nth-child(3){background:var(--white)}
+.hof-perks article.go{background:var(--pink);color:#fff;border-right:0}
+.hof-perks h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:.6rem}
+.hof-perks .go h2{font-size:clamp(3rem,6vw,4.4rem)}
+.hof-perks p{margin:0 0 1rem;font-weight:600}
+.hof-perks .btn{background:var(--yellow);color:var(--ink)}
+.hof-perks .btn:hover{background:#fff;color:var(--ink)}
+@media (max-width:1000px){.hof-perks{grid-template-columns:1fr 1fr}.hof-perks article{border-bottom:var(--rule)}.hof-perks article:nth-child(2){border-right:0}}
+@media (max-width:600px){.hof-perks{grid-template-columns:1fr}.hof-perks article{border-right:0}}
+
+/* ---- small print and privacy pages: lists, a table, and the "still to add" notes ---- */
+.legal-page h2{scroll-margin-top:7.5rem}
+.legal-page ul{padding-left:1.2rem;margin:.4rem 0 1rem}
+.legal-page li{margin:.2rem 0}
+.legal-page a{font-weight:800}
+.legal-page .todo{border:3px dashed var(--ink);background:#FFF7C2;padding:.7rem .9rem;font-weight:700}
+.legal-page .tablewrap{overflow-x:auto;margin:1rem 0}
+.legal-page table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+.legal-page th,.legal-page td{border:2px solid var(--ink);padding:.6rem .7rem;text-align:left;vertical-align:top;font-weight:500}
+.legal-page th{background:var(--yellow);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}

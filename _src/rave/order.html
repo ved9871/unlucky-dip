@@ -11,18 +11,44 @@
 
 <main class="order">
   <header class="wrap order-head">
-    <p class="eyebrow">This is the fun bit</p>
-    <h1>Set the trap.</h1>
-    <p class="lede">Two choices and a few questions about the victim. Can't be arsed with the questions? There's a button for that.</p>
+    <div>
+      <p class="eyebrow">This is the fun bit</p>
+      <h1>Set the trap.</h1>
+      <p class="lede">Two choices and a few questions about the victim. Can't be arsed with the questions? There's a button for that.</p>
+    </div>
+    <!-- Scott, 8 Nov: a snare with a dog poo in it, so the trap is funny and not sinister. -->
+    <svg class="snare" viewBox="0 0 360 250" role="img" aria-label="A rope snare on the ground, baited with a smiling dog poo and a sign that says free gift.">
+      <g fill="none" stroke="#252525" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 222h332" stroke-width="6"/>
+        <path d="M306 222C306 120 288 46 178 58" stroke-width="9"/>
+        <path d="M178 58 156 178" stroke-width="5" stroke-dasharray="12 6"/>
+        <ellipse cx="156" cy="202" rx="96" ry="24" stroke-width="7" stroke-dasharray="16 7"/>
+        <path d="M58 226l7-34 7 34z" fill="#252525" stroke-width="4"/>
+        <g class="stink" stroke="#7845F5" stroke-width="5"><path d="M124 132q-10-12 0-24t0-24"/><path d="M156 124q-10-12 0-24t0-24"/><path d="M188 132q-10-12 0-24t0-24"/></g>
+        <g stroke-width="5" fill="#8B5A2B">
+          <ellipse cx="156" cy="198" rx="44" ry="15"/>
+          <ellipse cx="156" cy="180" rx="31" ry="13"/>
+          <ellipse cx="156" cy="164" rx="18" ry="10"/>
+          <path d="M150 156q16-6 8-20q-14 4-8 20z"/>
+        </g>
+        <g stroke-width="3"><circle cx="146" cy="178" r="6" fill="#fff"/><circle cx="166" cy="178" r="6" fill="#fff"/><path d="M146 191q10 8 20 0"/></g>
+        <circle cx="147" cy="179" r="2" fill="#252525" stroke="none"/><circle cx="167" cy="179" r="2" fill="#252525" stroke="none"/>
+        <g class="fly" stroke-width="3"><circle cx="232" cy="118" r="4" fill="#252525"/><path d="M228 114q-8-8-2-12M236 114q8-8 2-12"/></g>
+        <g class="fly two" stroke-width="3"><circle cx="92" cy="140" r="4" fill="#252525"/><path d="M88 136q-8-8-2-12M96 136q8-8 2-12"/></g>
+        <g transform="rotate(-7 300 150)"><path d="M300 222v-56" stroke-width="6"/><rect x="258" y="132" width="88" height="38" fill="#F8FF37" stroke-width="5"/></g>
+      </g>
+      <text x="302" y="158" transform="rotate(-7 300 150)" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="21" fill="#252525">FREE GIFT</text>
+    </svg>
   </header>
 
   <form class="wrap steps-form" id="order" novalidate>
 
     <fieldset class="step">
       <legend><b>1</b> Pick a size</legend>
-      <div class="opts">
+      <div class="opts three">
         <label class="opt lime"><input type="radio" name="box" value="little" data-name="The Little Shite" data-price="{{PRICE_S}}" checked><span class="t">The Little Shite</span><span class="d">The small one.</span><span class="p">{{PRICE_S}}</span></label>
         <label class="opt pink"><input type="radio" name="box" value="big" data-name="The Big Shite" data-price="{{PRICE_B}}"><span class="t">The Big Shite</span><span class="d">The bigger one.</span><span class="p">{{PRICE_B}}</span></label>
+        <label class="opt purple"><input type="radio" name="box" value="absolute" data-name="The Absolute Shite" data-price="{{PRICE_A}}"><span class="t">The Absolute Shite</span><span class="d">Limited edition. Hall of Fame. 10% to charity.</span><span class="p">{{PRICE_A}}</span></label>
       </div>
     </fieldset>
 
@@ -39,8 +65,7 @@
       <p class="hint">The more you tell us, the better we aim. All of it is optional.</p>
       <button class="random" type="button" id="rand" aria-pressed="false"><span>Can't be arsed?</span> Randomise it</button>
       <p class="potluck" id="potluck" hidden role="status">Pot luck it is. We'll aim blind and hope for the worst. <button type="button" id="unrand">Actually, I'll answer</button></p>
-      <!-- Questions agreed 13 Nov: for you or someone else, name, good and bad at, occasion, harshness in three levels (not 1 to 10),
-           an open "anything else" box, and a consent tick before we use any of it. -->
+      <!-- Questions agreed 13 Nov, plus him or her and age bracket (Scott, 17 Nov). Every one is optional. -->
       <div class="qs" id="qs">
         <div class="f wide"><span class="lab" id="who-lab">Is this for you or someone else?</span>
           <div class="seg" role="radiogroup" aria-labelledby="who-lab">
@@ -48,24 +73,42 @@
             <label><input type="radio" name="who" value="me"><span>Me. I've earned it.</span></label>
           </div></div>
         <div class="f"><label for="q-name" data-them="Who is it for?" data-me="What's your name?">Who is it for?</label><input id="q-name" name="name" autocomplete="off" placeholder="Lucy"></div>
+        <div class="f"><span class="lab" id="sex-lab">Him or her?</span>
+          <div class="seg" role="radiogroup" aria-labelledby="sex-lab">
+            <label><input type="radio" name="sex" value="him" data-name="Him"><span>Him</span></label>
+            <label><input type="radio" name="sex" value="her" data-name="Her"><span>Her</span></label>
+            <label><input type="radio" name="sex" value="" data-name=""><span>Not saying</span></label>
+          </div></div>
         <div class="f"><label for="q-occ">What's the occasion?</label><select id="q-occ" name="occasion"><option value="">No reason at all</option><option>Birthday</option><option>Christmas</option><option>Valentine's Day</option><option>Secret Santa</option><option>Leaving do</option><option>An apology</option><option>Revenge</option></select></div>
+        <div class="f wide"><span class="lab" id="age-lab" data-them="How old are they?" data-me="How old are you?">How old are they?</span>
+          <div class="seg ages" role="radiogroup" aria-labelledby="age-lab">
+            <label><input type="radio" name="age" value="18-30" data-name="18 to 30"><span><b>18 to 30</b><i>Still thinks they're young</i></span></label>
+            <label><input type="radio" name="age" value="31-49" data-name="31 to 49"><span><b>31 to 49</b><i>Knees starting to go</i></span></label>
+            <label><input type="radio" name="age" value="50+" data-name="50 and over"><span><b>50 and over</b><i>Has a favourite chair</i></span></label>
+            <label><input type="radio" name="age" value="" data-name=""><span><b>Not saying</b><i>Fair enough</i></span></label>
+          </div></div>
         <div class="f"><label for="q-shite" data-them="What are they shite at?" data-me="What are you shite at?">What are they shite at?</label><input id="q-shite" name="shite" autocomplete="off" placeholder="Parking. Any kind."></div>
         <div class="f"><label for="q-great" data-them="What do they think they're great at?" data-me="What do you think you're great at?">What do they think they're great at?</label><input id="q-great" name="great" autocomplete="off" placeholder="Karaoke. They are wrong."></div>
-        <div class="f two"><label for="q-stupid" data-them="What's the stupidest thing they've ever done?" data-me="What's the stupidest thing you've ever done?">What's the stupidest thing they've ever done?</label><textarea id="q-stupid" name="stupid" rows="2" placeholder="Locked themselves out. Twice. Same day."></textarea></div>
-        <div class="f wide"><span class="lab" id="harsh-lab">How harsh can we be?</span>
+        <div class="f"><label for="q-stupid" data-them="Stupidest thing they've ever done?" data-me="Stupidest thing you've ever done?">Stupidest thing they've ever done?</label><input id="q-stupid" name="stupid" autocomplete="off" placeholder="Locked out. Twice. Same day."></div>
+        <!-- Scott, 8 Nov: this bit has to stand out. The three cards pulse until one is picked. -->
+        <div class="f wide"><span class="lab" id="harsh-lab">How harsh can we be? <em>Pick one</em></span>
           <div class="lvls" role="radiogroup" aria-labelledby="harsh-lab">
             <label class="lvl l1"><input type="radio" name="harsh" value="1" data-name="Gentle ribbing"><b>Gentle ribbing</b><span>They'll laugh. Probably.</span></label>
-            <label class="lvl l2"><input type="radio" name="harsh" value="2" data-name="Proper roasting" checked><b>Proper roasting</b><span>They'll laugh, then go quiet.</span></label>
+            <label class="lvl l2"><input type="radio" name="harsh" value="2" data-name="Proper roasting"><b>Proper roasting</b><span>They'll laugh, then go quiet.</span></label>
             <label class="lvl l3"><input type="radio" name="harsh" value="3" data-name="No mercy"><b>No mercy</b><span>Are you sure you still want to know them?</span></label>
           </div></div>
-        <div class="f wide"><label for="q-else">Tell us anything else</label><textarea id="q-else" name="else" rows="2" placeholder="Anything we should know. Or steer clear of."></textarea></div>
-        <label class="consent wide"><input type="checkbox" id="consent" name="consent"><span>I'm happy for unluckydip.com to use these answers to write the jokes for this box. That's all we use them for. <a href="small-print.html">The small print</a>.</span></label>
+        <div class="f wide"><label for="q-else">Tell us anything else</label><textarea id="q-else" name="else" rows="2" placeholder="Anything we should know. Or steer clear of."></textarea>
+          <p class="keepout">Leave out their health, sexuality, religion and race. We don't joke about those, and we'd only have to delete it. <a href="small-print.html#jokes">What we won't joke about</a>.</p></div>
+        <label class="consent wide"><input type="checkbox" id="consent" name="consent"><span>I'm happy for unluckydip.com to use these answers to write the jokes for this box. That's all we use them for. <a href="privacy.html">Privacy policy</a>.</span></label>
         <p class="consent-err wide" id="consent-err" hidden role="alert">Tick the box so we're allowed to use your answers. Or hit Randomise and tell us nothing.</p>
       </div>
     </fieldset>
 
+    <!-- Scott, 17 Nov: we only post once a week, and people buying a present need to know before they pay. -->
+    <p class="postday"><b>We post once a week.</b> <span id="postday">Order by 5pm on Wednesday and your box goes in Thursday's post.</span> UK addresses only.</p>
+
     <div class="tally" aria-live="polite">
-      <div><span class="eyebrow">Your order</span><p id="sum">The Little Shite. Loud and proud. Proper roasting.</p></div>
+      <div><span class="eyebrow">Your order</span><p id="sum">The Little Shite. Loud and proud.</p></div>
       <div class="pay"><span class="amt"><b id="sum-price">{{PRICE_S}}</b><small>+ {{POST}} postage</small></span><button class="btn" type="button" id="checkout">Go to checkout</button></div>
     </div>
 
@@ -85,11 +128,12 @@
   rand.addEventListener('click',function(){setRandom(true)});
   document.getElementById('unrand').addEventListener('click',function(){setRandom(false);document.getElementById('q-name').focus()});
   var consent=document.getElementById('consent'),err=document.getElementById('consent-err');
+  function picked(n){var el=f.querySelector('input[name='+n+']:checked');return el?el.dataset.name:''}
   function update(){
-    var b=f.querySelector('input[name=box]:checked'),o=f.querySelector('input[name=outside]:checked'),h=f.querySelector('input[name=harsh]:checked'),
-        me=f.querySelector('input[name=who]:checked').value==='me',n=f.elements.name.value.trim();
-    qs.querySelectorAll('label[data-them]').forEach(function(l){l.textContent=l.getAttribute(me?'data-me':'data-them')});
-    document.getElementById('sum').textContent=b.dataset.name+'. '+o.dataset.name+'. '+(random?'Pot luck.':(me?'For yourself. ':n?'For '+n+'. ':'')+h.dataset.name+'.');
+    var b=f.querySelector('input[name=box]:checked'),o=f.querySelector('input[name=outside]:checked'),
+        me=f.querySelector('input[name=who]:checked').value==='me',n=f.elements.name.value.trim(),h=picked('harsh');
+    qs.querySelectorAll('[data-them]').forEach(function(l){l.textContent=l.getAttribute(me?'data-me':'data-them')});
+    document.getElementById('sum').textContent=b.dataset.name+'. '+o.dataset.name+'. '+(random?'Pot luck.':(me?'For yourself. ':n?'For '+n+'. ':'')+(h?h+'.':'Harshness up to us.'));
     document.getElementById('sum-price').textContent=b.dataset.price;
     if(consent.checked||random)err.hidden=true;
   }
@@ -99,6 +143,17 @@
     var d=document.getElementById('soon');if(d&&d.showModal)d.showModal();
   });
   f.addEventListener('input',update);f.addEventListener('change',update);f.addEventListener('submit',function(e){e.preventDefault()});update();
+
+  // Next posting day, worked out in UK time: the cut-off is 5pm on Wednesday, and boxes are posted on Thursday.
+  try{
+    var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hour12:false})
+      .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var dow=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),hour=+p.hour%24;
+    var wait=(3-dow+7)%7;if(dow===3&&hour>=17)wait=7;
+    var cut=new Date(Date.UTC(+p.year,+p.month-1,+p.day+wait)),post=new Date(cut.getTime()+864e5);
+    var fmt=function(d){return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(d)};
+    document.getElementById('postday').textContent='Order by 5pm '+(wait===0?'today':'on '+fmt(cut))+' and your box is posted on '+fmt(post)+'.';
+  }catch(e){}
 })();
 </script>
 

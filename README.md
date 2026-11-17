@@ -2,7 +2,7 @@
 
 Website for **unluckydip.com**, home of **Shitebox**: a mystery box of deliberately disappointing presents, around 60% of it upcycled from charity shops. This is a design preview. Nothing is for sale and no form stores anything yet.
 
-**Rave Flyer is the chosen design** (Scott, 11 Nov 2026). Version 6 in `rave/` has his reviews of 11, 12, 13 and 14 Nov applied. The other five designs are kept as they were for reference.
+**Rave Flyer is the chosen design** (Scott, 11 Nov 2026). Version 7 in `rave/` has his reviews up to 17 Nov applied. The other five designs are kept as they were for reference.
 
 Preview: https://unlucky-dip.prakashved155.workers.dev/
 
@@ -14,7 +14,9 @@ Preview: https://unlucky-dip.prakashved155.workers.dev/
 | Box Scan | [rave/scan](https://unlucky-dip.prakashved155.workers.dev/rave/scan) |
 | Not So Shite (other shops' products) | [rave/not-so-shite](https://unlucky-dip.prakashved155.workers.dev/rave/not-so-shite) |
 | A Not So Shite product page | [rave/nss-very-loud-pants](https://unlucky-dip.prakashved155.workers.dev/rave/nss-very-loud-pants) |
-| Wear Shite (our merch) | [rave/wear-shite](https://unlucky-dip.prakashved155.workers.dev/rave/wear-shite) |
+| Merch (headline: Wear Shite) | [rave/merch](https://unlucky-dip.prakashved155.workers.dev/rave/merch) |
+| Hall of Fame (The Absolute Shite) | [rave/hall-of-fame](https://unlucky-dip.prakashved155.workers.dev/rave/hall-of-fame) |
+| Privacy policy | [rave/privacy](https://unlucky-dip.prakashved155.workers.dev/rave/privacy) |
 | After the scan: your box | [rave/your-box](https://unlucky-dip.prakashved155.workers.dev/rave/your-box) |
 | WTF is Shitebox? | [rave/wtf](https://unlucky-dip.prakashved155.workers.dev/rave/wtf) |
 | Small print | [rave/small-print](https://unlucky-dip.prakashved155.workers.dev/rave/small-print) |
@@ -59,6 +61,22 @@ Copy
 - WTF page: the five charities show their own logos, set as shop signs (Ved, 12 Nov: use the logos directly). The files in `assets/charities/` come from each charity's own website. The line underneath still says they have not endorsed us.
 - A "Shitebox." wordmark sits on the hero picture as a stand-in until Scott's new picture arrives.
 
+## What version 7 changed (17 November 2026)
+
+Sources: Scott's voice notes of 8, 14 and 17 November (transcripts in the project folder) and Ved's list of pointers.
+
+- **Menu order**: The boxes, WTF is Shitebox?, Ninja Box, Merch, Not So Shite, Box Scan. Scott said WTF "needs to be right near the start" and that the full order is in his chat with Ved, which was not available, so this is a best guess. `PAGES` in `_src/build.py`.
+- **Merch**: `wear-shite.html` is now `merch.html` and the menu says Merch (Scott, 14 Nov). The headline is still "Wear Shite". The old address forwards.
+- **Upcycled wording** (Scott was warned about environmental advertising rules): the claim is "60% upcycled shite. 100% questionable taste." and is about the contents, never the box. The FAQ and small print say what upcycled means here: bought second-hand from charity shops and given a new job. `UPCYCLED_MEANS` in `_src/build.py`.
+- **The Absolute Shite** is on sale at £59.99 (`PRICE_A`): numbered limited edition, Hall of Fame (`hall-of-fame.html`, one list a year from 2027), 10% of the price to charity, limited edition membership card.
+- **Posting once a week**: order by 5pm Wednesday, posted Thursday (`POST_LINE`). The order page works out the real dates in UK time. The site does not promise the day it arrives.
+- **Order page**: snare drawing, harshness cards pulse until picked (no default), optional "Him or her?" and age bracket, a note not to send health, sexuality, religion or race, and a link to the privacy policy on the consent tick.
+- **Not So Shite** uses `body class="plain"`: white, yellow as the one accent, thin lines, no stickers (Scott, 14 Nov: it should look more normal than the rest).
+- **After the scan** (`your-box.html`): Ved's wording, the items are a lucky dip (random order, random side, random tilt; a plain list without JavaScript), "buy them one back", Brown Points with no amounts.
+- **Small print** is now the full terms: who we are, UK only, delivery, the joke rules (`#jokes`), The Absolute Shite, Brown Points, governing law. Sections live in `SMALL_FULL`.
+- **Privacy policy** (`privacy.html`): written for a UK-only business under UK GDPR.
+- **Age UK** added to the charities, with its logo from its own website.
+
 ## What version 6 changed (14 November 2026)
 
 Sources: the Granola notes of the 13 and 14 November meetings, and Scott's voice note on the first Not So Shite draft.
@@ -85,11 +103,18 @@ Not done: the menu reorder (the note does not give the order), the Valentine's D
 
 ## Before anything is sold
 
-- **Charity logos.** They are on the WTF page without the charities having been asked. They are registered trademarks; if a charity objects, swap its logo for the name in `CHARITY_LOGOS` in `_src/build.py`.
-- **Cancelling.** The small print states the 14-day right to cancel, with the buyer paying return postage, and says personalised boxes cannot be cancelled once packing starts. Scott has agreed the wording; it has not been checked by anyone legal.
-- **Forms.** The sign-up, order, box-number, PDF and share forms are mock-ups.
-- **Shop names.** Oddballs, Hotel Chocolat and Interflora are named on Not So Shite as examples. None has agreed to anything. Take the names off, or get agreement, before the page is public.
+None of the legal wording has been checked by a lawyer.
+
+- **Business details.** The small print and privacy pages have dashed "to add" boxes for the registered name, company number, address and ICO registration number. UK law requires them before selling.
+- **10% to charity.** A business that advertises a share of a price going to charity needs a written agreement with that charity and has to name it and state the amount. Do this before The Absolute Shite goes on sale.
+- **The 60% figure.** It has to be true on average and provable. Decide whether it is counted by item or by value and keep the purchase records.
+- **Delivery.** Scott wants boxes ordered by Wednesday to arrive on Friday. The site only promises posting on Thursday, because the arrival day depends on which Royal Mail service is bought.
+- **Joke rules.** The published list rules out sexuality, health, race, religion and looks even when the buyer asks. Scott's voice note would allow some of it when the buyer brings it up. That information is "special category" under UK data protection law and the person it is about has not agreed, which is why the stricter line is published. Ved and Scott to decide.
+- **Data leaving the UK.** Ved works from India, so customer information he can see counts as leaving the UK and needs the standard safeguards in place.
+- **Charity logos.** They are on the site without the charities having been asked. If one objects, swap its logo for the name in `CHARITY_LOGOS`.
+- **Shop names.** Oddballs, Hotel Chocolat and Interflora are named on Not So Shite as examples. None has agreed to anything.
 - **Commission wording.** "We may earn a commission" must stay next to every link to another shop.
+- **Forms.** Every form is a mock-up.
 - `hello@unluckydip.com` and the WhatsApp number are placeholders.
 
 ## Building

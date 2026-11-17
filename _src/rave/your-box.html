@@ -10,7 +10,8 @@
 {{NAV_SCAN}}
 
 <!-- After the scan (Scott, 13 Nov): charities first, then each item explained, then keep it, share it, review us, rewards.
-     SAMPLE: the box, the person and the three items below are made up to show the design. -->
+     17 Nov: new wording, the items are a lucky dip you rummage through one at a time, "buy them one back", Brown Points.
+     SAMPLE: the box, the person and the items below are made up to show the design. -->
 
 <header class="yb-hero">
   <div class="wrap">
@@ -25,51 +26,66 @@
   <div class="wrap">
     <div>
       <h2 id="yb-ch">Your box supported these charities</h2>
-      <p>Two of the three things in it were bought in their shops. So some good came of this, even if none of it reached you.</p>
+      <p>The things in your box came from the following charity shops. So some good came of this, even if none of it reached you.</p>
     </div>
     <ul class="signs">
       <li><img src="../assets/charities/british-heart-foundation.svg" width="124" height="35" alt="British Heart Foundation"></li>
       <li><img src="../assets/charities/mind.png" width="500" height="216" alt="Mind"></li>
+      <li><img src="../assets/charities/age-uk.png" width="350" height="122" alt="Age UK"></li>
     </ul>
   </div>
 </section>
 
 <section class="yb-items" aria-labelledby="yb-ev">
   <div class="wrap">
-    <h2 id="yb-ev">The evidence</h2>
-    <p class="sub">Three items. Press each one and we'll explain ourselves.</p>
-    <ol>
-      <li class="exhibit e1">
-        <div class="no" aria-hidden="true">1</div>
-        <div class="what">
-          <p class="kind">Upcycled &middot; found at British Heart Foundation</p>
-          <h3>A souvenir plate from a town you've never been to</h3>
-          <p class="meter" aria-label="Shite rating: 4 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></p>
-          <details><summary>Explain yourselves</summary>
-            <p>Somebody loved this town enough to buy the plate. Somebody else loved it enough to give the plate away. You're third in line, Lucy, and the least keen. Hang it where guests will ask about it.</p></details>
-        </div>
-      </li>
-      <li class="exhibit e2">
-        <div class="no" aria-hidden="true">2</div>
-        <div class="what">
-          <p class="kind">Upcycled &middot; found at Mind</p>
-          <h3>A workout video from 1994</h3>
-          <p class="meter" aria-label="Shite rating: 5 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p>
-          <details><summary>Explain yourselves</summary>
-            <p>We were told you think you're great at karaoke. This isn't karaoke, but it is the same amount of lycra and the same amount of confidence. You don't own anything that plays it. That's the best part.</p></details>
-        </div>
-      </li>
-      <li class="exhibit e3">
-        <div class="no" aria-hidden="true">3</div>
-        <div class="what">
-          <p class="kind">Novelty &middot; bought new, somehow</p>
-          <h3>A very small trophy</h3>
-          <p class="meter" aria-label="Shite rating: 3 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
-          <details><summary>Explain yourselves</summary>
-            <p>For parking. Any kind. We heard. It's the only trophy you'll ever get for it, so we kept it small to match the achievement.</p></details>
-        </div>
-      </li>
-    </ol>
+    <h2 id="yb-ev">It's shite, yes.</h2>
+    <p class="sub">But give us a minute to explain why you deserve it.</p>
+    <div class="dip" id="dip">
+      <ol class="dip-stage">
+        <li class="exhibit e1">
+          <div class="no" aria-hidden="true">1</div>
+          <div class="what">
+            <p class="kind">Upcycled &middot; found at British Heart Foundation</p>
+            <h3>A souvenir plate from a town you've never been to</h3>
+            <p class="meter" aria-label="Shite rating: 4 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></p>
+            <p class="excuse">Somebody loved this town enough to buy the plate. Somebody else loved it enough to give the plate away. You're third in line, Lucy, and the least keen. Hang it where guests will ask about it.</p>
+          </div>
+        </li>
+        <li class="exhibit e2">
+          <div class="no" aria-hidden="true">2</div>
+          <div class="what">
+            <p class="kind">Upcycled &middot; found at Mind</p>
+            <h3>A workout video from 1994</h3>
+            <p class="meter" aria-label="Shite rating: 5 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p>
+            <p class="excuse">We were told you think you're great at karaoke. This isn't karaoke, but it is the same amount of lycra and the same amount of confidence. You don't own anything that plays it. That's the best part.</p>
+          </div>
+        </li>
+        <li class="exhibit e3">
+          <div class="no" aria-hidden="true">3</div>
+          <div class="what">
+            <p class="kind">Novelty &middot; bought new, somehow</p>
+            <h3>A very small trophy</h3>
+            <p class="meter" aria-label="Shite rating: 3 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></p>
+            <p class="excuse">For parking. Any kind. We heard. It's the only trophy you'll ever get for it, so we kept it small to match the achievement.</p>
+          </div>
+        </li>
+        <li class="exhibit e4">
+          <div class="no" aria-hidden="true">4</div>
+          <div class="what">
+            <p class="kind">Upcycled &middot; found at Age UK</p>
+            <h3>One jigsaw. 999 pieces.</h3>
+            <p class="meter" aria-label="Shite rating: 5 out of 5"><span>Shite rating</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p>
+            <p class="excuse">It says 1,000 on the box. We counted. Twice. You'll get all the way to the end before you believe us, and that's a whole weekend we've taken off you.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="dip-ctl">
+        <button class="arrow" type="button" id="dip-prev" aria-label="Previous item">&larr;</button>
+        <button class="btn" type="button" id="dip-go">Dip again</button>
+        <button class="arrow" type="button" id="dip-next" aria-label="Next item">&rarr;</button>
+        <p class="dip-count" id="dip-count" role="status">4 items</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -91,8 +107,8 @@
 <section class="yb-tell">
   <article class="share">
     <h2>Shame them publicly</h2>
-    <p>Whoever sent this should not get away with it. Post the damage.</p>
-    <div class="btns"><a class="btn" href="#" data-share="TikTok">TikTok</a><a class="btn" href="#" data-share="Instagram">Instagram</a><a class="btn" href="#" data-share="WhatsApp">WhatsApp</a><button class="btn" type="button" data-share="copy">Copy link</button></div>
+    <p>Whoever sent this should not get away with it. Post the damage. Or buy them one back!</p>
+    <div class="btns"><a class="btn" href="#" data-share="TikTok">TikTok</a><a class="btn" href="#" data-share="Instagram">Instagram</a><a class="btn" href="#" data-share="WhatsApp">WhatsApp</a><button class="btn" type="button" data-share="copy">Copy link</button><a class="btn back" href="order.html">Buy them one back</a></div>
     <p class="result" id="yb-share-res" role="status" hidden></p>
   </article>
   <article class="review">
@@ -106,19 +122,18 @@
   <div class="wrap">
     <div class="card">
       <p class="eyebrow">Your rewards wallet</p>
-      <h2 id="yb-w">Brownie Points</h2>
-      <p class="bal"><b>£3.00</b><span>£7.00 to go</span></p>
-      <div class="bar" role="img" aria-label="£3 of £10 collected"><span style="width:30%"></span></div>
-      <p class="rule">Get to £10 and swap it for half price off your next Shitebox.</p>
+      <h2 id="yb-w">Brown Points</h2>
+      <p class="rule">Shite you can spend. Earn them, save them up, and swap them for money off your next Shitebox.</p>
+      <p class="soon-tag">Opening soon</p>
     </div>
     <div class="earn">
-      <h3>How to earn them</h3>
+      <h3>How you'll earn them</h3>
       <ul>
-        <li><b>+ £2</b><span>Leave a review</span></li>
-        <li><b>+ £1</b><span>Share your box</span></li>
-        <li><b>+ £3</b><span>Buy another box</span></li>
+        <li><b>+</b><span>Leave a review</span></li>
+        <li><b>+</b><span>Share your box</span></li>
+        <li><b>+</b><span>Buy another box</span></li>
       </ul>
-      <p class="fine">The name and the amounts are placeholders until they're agreed.</p>
+      <p class="fine">How many you get, and what they're worth, is still being argued about.</p>
       <a class="btn" href="index.html#boxes">Go again</a>
     </div>
   </div>
@@ -134,9 +149,32 @@
   var f=document.getElementById('yb-pdf'),r=document.getElementById('yb-pdf-res'),s=document.getElementById('yb-share-res');
   f.addEventListener('submit',function(e){e.preventDefault();var v=f.elements.email.value.trim();r.hidden=false;
     r.textContent=/^\S+@\S+\.\S+$/.test(v)?'This is a sample page, so nothing was sent. On a real box the PDF would be on its way to '+v+'.':'Type your email address first.'});
-  window.addEventListener('beforeprint',function(){document.querySelectorAll('.exhibit details').forEach(function(d){d.open=true})});
   document.addEventListener('click',function(e){var t=e.target.closest('[data-share]');if(!t)return;e.preventDefault();var w=t.getAttribute('data-share');s.hidden=false;
     s.textContent=w==='copy'?'Sample page: on a real box this copies the link to your page.':'Sample page: on a real box this opens '+w+'.'});
+
+  // The lucky dip: one item at a time, pulled out in a random order, from a random side, at a random tilt.
+  var dip=document.getElementById('dip'),cards=[].slice.call(dip.querySelectorAll('.exhibit')),count=document.getElementById('dip-count'),at=-1,seen=[];
+  var rnd=function(a,b){return a+Math.random()*(b-a)};
+  function show(i){
+    at=(i+cards.length)%cards.length;if(seen.indexOf(at)<0)seen.push(at);
+    cards.forEach(function(c,n){c.classList.remove('on');if(n===at){
+      c.style.setProperty('--r',rnd(-2.5,2.5).toFixed(1)+'deg');c.style.setProperty('--fx',(Math.random()<.5?-1:1)*rnd(40,70).toFixed(0)+'vw');
+      c.style.setProperty('--fr',rnd(-35,35).toFixed(0)+'deg');void c.offsetWidth;c.classList.add('on')}});
+    count.textContent='Item '+(at+1)+' of '+cards.length+(seen.length===cards.length?'. That\'s the lot.':'');
+  }
+  function lucky(){
+    var left=cards.map(function(_,n){return n}).filter(function(n){return seen.indexOf(n)<0&&n!==at});
+    if(!left.length){seen=[];left=cards.map(function(_,n){return n}).filter(function(n){return n!==at})}
+    dip.classList.add('rummage');setTimeout(function(){dip.classList.remove('rummage');show(left[Math.floor(Math.random()*left.length)])},380);
+  }
+  dip.classList.add('js');show(0);
+  document.getElementById('dip-go').addEventListener('click',lucky);
+  document.getElementById('dip-next').addEventListener('click',function(){show(at+1)});
+  document.getElementById('dip-prev').addEventListener('click',function(){show(at-1)});
+  var x0=null;dip.addEventListener('pointerdown',function(e){x0=e.clientX});
+  dip.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)show(at+(dx<0?1:-1))});
+  window.addEventListener('beforeprint',function(){dip.classList.remove('js')});
+  window.addEventListener('afterprint',function(){dip.classList.add('js')});
 })();
 </script>
 

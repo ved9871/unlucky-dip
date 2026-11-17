@@ -20,8 +20,8 @@ LIVE = ["rave"]
 BRAND = "unluckydip.com"
 # Scott, 11 Nov: 60%, measured by the value of what goes in a box (was 40%).
 PCT = "60%"
-CHARITIES = ["British Heart Foundation", "Mind", "YMCA", "Oxfam", "St Barnabas"]
-# Logos taken from each charity's own website on 12 Nov 2026 (Ved: use their logos directly).
+CHARITIES = ["British Heart Foundation", "Mind", "YMCA", "Oxfam", "St Barnabas", "Age UK"]
+# Logos taken from each charity's own website (Ved, 12 Nov: use their logos directly). Age UK added 17 Nov.
 # (file in assets/charities, width, height)
 CHARITY_LOGOS = {
     "British Heart Foundation": ("british-heart-foundation.svg", 124, 35),
@@ -29,40 +29,61 @@ CHARITY_LOGOS = {
     "YMCA": ("ymca.svg", 134, 39),
     "Oxfam": ("oxfam.svg", 185, 70),
     "St Barnabas": ("st-barnabas.svg", 189, 36),
+    "Age UK": ("age-uk.png", 350, 122),
 }
 EMAIL = "hello@unluckydip.com"
 
 PAGES = [  # (file, nav label)
     ("index.html#boxes", "The boxes"),
-    ("ninja.html", "Ninja Box"),
-    ("not-so-shite.html", "Not So Shite"),  # other shops' products we think are good (Scott, 14 Nov)
-    ("wear-shite.html", "Wear Shite"),  # our own merch: our logo on clothes (Scott, 14 Nov)
-    ("scan.html", "Box Scan"),
     ("wtf.html", "WTF is Shitebox?"),
+    ("ninja.html", "Ninja Box"),
+    ("merch.html", "Merch"),  # our own merch; the page headline is still "Wear Shite"
+    ("not-so-shite.html", "Not So Shite"),  # other shops' products we think are good
+    ("scan.html", "Box Scan"),
 ]
+
+# Prices and postage. Working numbers until Ved and Scott fix them.
+PRICE_S, PRICE_B, PRICE_A, POST = "£18.99", "£27.99", "£59.99", "£4.70"
+
+# Scott, 17 Nov: boxes go out once a week. Order by 5pm Wednesday, posted Thursday.
+# Do not promise the day it arrives: that depends on the Royal Mail service bought.
+POST_LINE = "We post once a week. Order by 5pm on Wednesday and your box goes in Thursday's post."
+
+# Scott, 17 Nov, after a warning about environmental advertising rules: the claim is about what is IN the box,
+# not the box, and we say what we mean by "upcycled". The line he wants used is
+# "60% upcycled shite. 100% questionable taste."
+UPCYCLED_MEANS = ("bought second-hand from charity shops and given a new job as a present nobody asked for. "
+                  "We don't remake it. We repurpose it")
 
 # Order set by Scott, 12 Nov: upcycled first, what's inside second, personal third, then the rest.
 FAQ = [
     ("What do you mean, upcycled?",
-     f"Around {PCT} of what goes in a box is rescued from charity shops and given one more chance to disappoint. "
-     "So yes, some items have had a previous life. Nothing that could be a hygiene risk is ever second-hand."),
+     f"Around {PCT} of what goes in a box is upcycled shite: {UPCYCLED_MEANS}. The box and the packaging are new. "
+     "Nothing that could be a hygiene risk is ever second-hand."),
     ("What is inside?",
      "Stuff. Mostly. Some upcycled shite, some mundane shite and some novelty shite. Random, low-value goods. "
      "You are paying for the laugh, and we say so before you pay."),
     ("Can I make it personal?",
      "Yes. When you order we ask who it's for, what they're shite at and how harsh we can be, and we aim the insults. "
-     "Or hit Randomise and take pot luck."),
+     "Or hit Randomise and take pot luck. There are things we won't joke about, and "
+     "<a href=\"small-print.html#jokes\">the list is here</a>."),
     ("I'm out of gift ideas.",
      "Good. Stop having them. Gift ideas are how you ended up buying your dad socks again. You pick a size, we take the decision, "
      "and they get what they're given. If it's rubbish, just blame us."),
+    ("When will it turn up?",
+     "We pack and post once a week. Order by 5pm on a Wednesday and your box goes in that Thursday's post, Royal Mail tracked. "
+     "Miss the cut-off and it goes the Thursday after. If it's for a date, order early. We only post to UK addresses."),
     ("What is a Ninja Box?",
      "The same shite in a plain box, with our name nowhere on the outside, at no extra cost. They won't know what it is until it's open. "
      "<a href=\"ninja.html\">Meet the Ninja Box</a>."),
+    ("What is The Absolute Shite?",
+     f"The big one, at {PRICE_A}. A numbered limited edition, your name in the <a href=\"hall-of-fame.html\">Hall of Fame</a>, "
+     "a limited edition membership card, and 10% of the price goes to charity. Yes, it's a lot. That's rather the point."),
     ("What is Box Scan?",
      "Every box has a place to scan. Scan it once the box is open and we explain ourselves, item by item. "
      "<a href=\"scan.html\">Box Scan is here</a>."),
     ("Which charities?",
-     "We shop at British Heart Foundation, Mind, YMCA, Oxfam and St Barnabas, and we're adding more. We buy from their shops like anyone else. "
+     "We shop at British Heart Foundation, Mind, YMCA, Oxfam, St Barnabas and Age UK, and we're adding more. We buy from their shops like anyone else. "
      "They haven't endorsed us, and frankly who would..."),
     # Scott, 11 Nov: do not invite "I didn't like it" returns. The legal detail lives on the small print page.
     ("It's shite. Can I have my money back?",
@@ -77,42 +98,81 @@ SMALL_SHORT = (
     "<strong>None of this affects your statutory rights.</strong> <a href=\"small-print.html\">Read all of the small print</a>.</p>"
 )
 
+TODO_BUSINESS = ('<p class="todo"><b>To add before anything is sold:</b> the registered business name, company number and address. '
+                 "UK law needs them on this page.</p>")
+
+# (anchor, heading, [paragraphs]). A paragraph that starts with "<" is used as written.
 SMALL_FULL = [
-    ("What you are buying",
+    ("who", "Who we are",
+     [f"{BRAND} is a UK business. Shitebox is one of its products. You can reach us at <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.",
+      TODO_BUSINESS,
+      "We sell to adults in the UK and we only post to UK addresses."]),
+    ("what", "What you are buying",
      ["A Shitebox is a mystery box. We choose what goes in it and you do not. The contents are random, low in value and "
       "different every time. Photos and descriptions on this site show the idea, not your box."]),
-    ("Second-hand and upcycled items",
-     [f"Around {PCT} of the items we send are upcycled: bought from charity shops and given a second go. "
-      "So some items in every box are second-hand.",
+    ("upcycled", "Second-hand and upcycled items",
+     [f"When we say upcycled, we mean {UPCYCLED_MEANS}.",
+      f"Around {PCT} of the items we send are upcycled in this way. That is an average across the boxes we send. Your box may have more or fewer. "
+      "The box itself and the packaging are new.",
       "Nothing that could be a hygiene risk is ever second-hand. Everything is checked and sent intact and safe, if not useful."]),
-    ("The charities",
-     ["We buy stock from charity shops, including British Heart Foundation, Mind, YMCA, Oxfam and St Barnabas. "
+    ("charities", "The charities",
+     ["We buy stock from charity shops, including British Heart Foundation, Mind, YMCA, Oxfam, St Barnabas and Age UK. "
       "The money we spend in their shops is how your order supports them.",
-      "We are not partnered with these charities and they have not endorsed us. We do not promise a fixed donation per box."]),
-    ("Postage",
-     ["UK postage is £4.70 a box, sent Royal Mail tracked, and is added to the price at the checkout."]),
-    ("Ninja Box",
+      "We are not partnered with these charities and they have not endorsed us. Apart from The Absolute Shite, below, "
+      "we do not promise a donation per box."]),
+    ("absolute", "The Absolute Shite",
+     ["The Absolute Shite is a numbered limited edition. Each edition has its own sticker on the box and comes with a limited edition membership card.",
+      "10% of the price you pay for an Absolute Shite, not counting postage, is given to charity. The charity will be named here, "
+      "with proof of what has been given, before the box goes on sale.",
+      "Buying one puts a name of your choosing in the <a href=\"hall-of-fame.html\">Absolute Shite Hall of Fame</a> for that year. "
+      "It is your choice. Say no at the checkout, or ask us later, and we leave it off or take it down."]),
+    ("paying", "Prices and paying",
+     ["Prices are in pounds. Postage is shown next to the price and again before you pay. We take payment when you order."]),
+    ("delivery", "Postage and delivery",
+     [f"UK postage is {POST} a box, sent Royal Mail tracked, and is added to the price at the checkout. We do not post outside the UK.",
+      "We pack and post once a week. Orders placed by 5pm on a Wednesday are posted that Thursday. Orders placed after that are posted the Thursday after.",
+      "If your box has not arrived within 30 days of your order, tell us and we will send another or refund you in full."]),
+    ("ninja", "Ninja Box",
      ["Boxes are branded on the outside as standard. A Ninja Box is sent in a plain box with no Shitebox or unluckydip.com branding on the outside. "
       "The contents are the same and it costs no more."]),
-    ("Making it personal",
-     ["Telling us about the person getting the box is optional. If you do, we ask you to tick a box to say we may use your answers. "
-      "We use them to write the jokes for that box, and for nothing else."]),
-    ("Not So Shite",
+    ("personal", "Making it personal",
+     ["Telling us about the person getting the box is optional, and so is every question. If you do, we ask you to tick a box to say we may use your answers. "
+      "We use them to write the jokes for that box, and for nothing else.",
+      "A person chooses what goes in your box. We use AI software to help write the jokes, and a person reads every one before it is packed.",
+      "What we do with your answers, and how long we keep them, is in the <a href=\"privacy.html\">privacy policy</a>."]),
+    ("jokes", "What we will and won't joke about",
+     ["We take the mickey. We don't pick on people. So there are rules.",
+      "<p><b>Fair game:</b></p><ul><li>What you tell us they're shite at, and what they think they're great at.</li>"
+      "<li>Their habits, hobbies and taste.</li><li>Their driving, cooking, timekeeping, dancing and football team.</li>"
+      "<li>Their age, gently, if you tell us.</li></ul>",
+      "<p><b>Off limits, always:</b></p><ul><li>Race, ethnicity or nationality.</li><li>Religion or belief.</li>"
+      "<li>Sexuality or gender identity.</li><li>Disability, illness or mental health.</li><li>Weight, body or looks.</li>"
+      "<li>Pregnancy or fertility.</li><li>Someone who has died.</li><li>Money troubles.</li>"
+      "<li>Anything sexual, threatening or to do with children.</li></ul>",
+      "That holds even if you ask us to, and even if you say they'd find it funny. We can't check, and they didn't agree to it.",
+      "If your answers include any of it, we leave it out and delete it. We may tone a request down and still send the box. "
+      "If we can't use any of what you sent, we tell you, and you can have a box without the personal jokes or your money back."]),
+    ("not-so-shite", "Not So Shite",
      ["The things on the Not So Shite pages are not ours and we do not sell them. They are other shops' products that we think are good. "
       "The button takes you to that shop, you buy from them, and their prices and terms apply.",
       "We may earn a commission when you buy something this way. It does not change the price you pay."]),
-    ("Wear Shite",
-     ["Wear Shite is our own merchandise. Each item is printed to order, so it is sent separately and does not arrive inside a Shitebox."]),
-    ("Disappointing is not a fault",
+    ("merch", "Merch",
+     ["Our merchandise is printed to order, so it is sent separately and does not arrive inside a Shitebox."]),
+    ("rewards", "Brown Points",
+     ["Brown Points is our rewards scheme. It has not started. The rules for earning and spending them will be published here before it does."]),
+    ("not-a-fault", "Disappointing is not a fault",
      ["The contents are meant to be rubbish. Not liking what you were given does not make an item faulty."]),
-    ("Your right to cancel",
+    ("cancel", "Your right to cancel",
      ["The law gives you 14 days from delivery to cancel an online order. To use it, tell us, then send the whole box back at your own cost. "
       "We refund you when it arrives.",
       "Boxes we have personalised for you are made to order and cannot be cancelled once we have started packing them."]),
-    ("If something is wrong",
-     ["If an item arrives broken or the box is damaged, tell us and we will put it right. Disappointing is the product. Broken is not."]),
-    ("Who can buy",
-     ["Boxes are sold to adults. They are gifts for adults, not toys."]),
+    ("wrong", "If something is wrong",
+     ["If an item arrives broken or the box is damaged, tell us and we will put it right. Disappointing is the product. Broken is not.",
+      f"To complain, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. We answer within five working days."]),
+    ("who-can-buy", "Who can buy",
+     ["Boxes are sold to adults aged 18 or over, in the UK. They are gifts for adults, not toys."]),
+    ("law", "The law that applies",
+     ["These terms are governed by the law of England and Wales. Wherever you live in the UK, you keep the protection of the consumer law where you live."]),
 ]
 
 RIGHTS = "Nothing in this small print affects your statutory rights."
@@ -138,12 +198,12 @@ def footer(short=True):
     return f"""<footer>
   <div class="wrap">
     <div><a class="wordmark" href="index.html">{BRAND}<small>Home of Shitebox</small></a><p>Making gift giving worse. On purpose.</p><img class="tape" src="../assets/brand/unlucky-dip-tape.svg" alt="Parcel tape that reads: beware, crap inside. unluckydip.com"></div>
-    <div><h4>Shop</h4><ul><li><a href="index.html#boxes">The Little Shite</a></li><li><a href="index.html#boxes">The Big Shite</a></li><li><a href="ninja.html">Ninja Box</a></li><li><a href="not-so-shite.html">Not So Shite</a></li><li><a href="wear-shite.html">Wear Shite</a></li><li><a href="scan.html">Box Scan</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+    <div><h4>Shop</h4><ul><li><a href="index.html#boxes">The Little Shite</a></li><li><a href="index.html#boxes">The Big Shite</a></li><li><a href="hall-of-fame.html">The Absolute Shite</a></li><li><a href="ninja.html">Ninja Box</a></li><li><a href="merch.html">Merch</a></li><li><a href="not-so-shite.html">Not So Shite</a></li><li><a href="scan.html">Box Scan</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="small-print.html#jokes">What we won't joke about</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="#">TikTok</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
   </div>
   {small}
-  <div class="wrap legal">Shitebox is a product of {BRAND}. {PREVIEW}</div>
+  <div class="wrap legal">Shitebox is a product of {BRAND}. UK only. {PREVIEW}</div>
 </footer>"""
 
 
@@ -154,12 +214,15 @@ def faq_html():
 
 
 def small_full_html():
-    out = [f"<h2>{h}</h2>" + "".join(f"<p>{p}</p>" for p in paras) for h, paras in SMALL_FULL]
+    out = []
+    for anchor, heading, paras in SMALL_FULL:
+        body = "".join(para if para.startswith("<") else f"<p>{para}</p>" for para in paras)
+        out.append(f'<h2 id="{anchor}">{heading}</h2>{body}')
     out.append(f'<p class="rights">{RIGHTS}</p>')
     return "\n    ".join(out)
 
 
-PREVIEW = "Design preview, 14 November 2026. Nothing is for sale yet and the prices are working numbers."
+PREVIEW = "Design preview, 17 November 2026. Nothing is for sale yet and the prices are working numbers."
 
 # Scott, 11 Nov: "Not on sale yet" is no longer a section. It pops up when someone tries to buy.
 SOON = """<dialog class="soon" id="soon" aria-labelledby="soon-h">
@@ -336,10 +399,10 @@ TOKENS = {
     "NAV_SCAN": nav("scan.html"),
     "NAV_WTF": nav("wtf.html"),
     "NAV_NSS": nav("not-so-shite.html"),
-    "NAV_WEAR": nav("wear-shite.html"),
+    "NAV_MERCH": nav("merch.html"),
     "NSS_PRODUCTS": nss_cards(),
     "NSS_COUNT": str(len(NSS)),
-    "WEAR_PRODUCTS": wear_cards(),
+    "MERCH_PRODUCTS": wear_cards(),
     "FOOTER": footer(),
     "FOOTER_PLAIN": footer(short=False),
     "FAQ": faq_html(),
@@ -353,9 +416,11 @@ TOKENS = {
     "BRAND": BRAND,
     "PCT": PCT,
     # Postage is on top of these prices and shown beside them (Scott, 12 Nov: "yes, add £4.70 postage").
-    "POST": "£4.70",
-    "PRICE_S": "£18.99",
-    "PRICE_B": "£27.99",
+    "POST": POST,
+    "PRICE_S": PRICE_S,
+    "PRICE_B": PRICE_B,
+    "PRICE_A": PRICE_A,
+    "POST_LINE": POST_LINE,
     "EMAIL": EMAIL,
 }
 
