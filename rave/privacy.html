@@ -98,29 +98,51 @@
   <div class="wrap">
     <div><a class="wordmark" href="index.html">unluckydip.com<small>Home of Shitebox</small></a><p>Making gift giving worse. On purpose.</p><img class="tape" src="../assets/brand/unlucky-dip-tape.svg" alt="Parcel tape that reads: beware, crap inside. unluckydip.com"></div>
     <div><h4>Shop</h4><ul><li><a href="index.html#boxes">The Little Shite</a></li><li><a href="index.html#boxes">The Big Shite</a></li><li><a href="hall-of-fame.html">The Absolute Shite</a></li><li><a href="ninja.html">Ninja Box</a></li><li><a href="merch.html">Merch</a></li><li><a href="not-so-shite.html">Not So Shite</a></li><li><a href="scan.html">Box Scan</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="small-print.html#jokes">What we won't joke about</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:hello@unluckydip.com">hello@unluckydip.com</a></li></ul></div>
-    <div><h4>Follow</h4><ul><li><a href="#">TikTok</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="small-print.html#jokes">How far we go</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:hello@unluckydip.com">hello@unluckydip.com</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.tiktok.com/@unluckydip.com" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@UnluckyDipcom" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/unluckydip-com/" rel="noopener">LinkedIn</a></li></ul></div>
   </div>
   
-  <div class="wrap legal">Shitebox is a product of unluckydip.com. UK only. Design preview, 17 November 2026. Nothing is for sale yet and the prices are working numbers.</div>
+  <div class="wrap legal">Shitebox is a product of unluckydip.com. UK only. Design preview, 26 November 2026. Nothing is for sale yet and the prices are working numbers.</div>
 </footer>
 
-<dialog class="soon" id="soon" aria-labelledby="soon-h">
+<dialog class="soon" id="soon" aria-labelledby="soon-h" data-auto="visit">
   <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
-  <p class="eyebrow">Not on sale yet</p>
-  <h2 id="soon-h">Steady on.</h2>
-  <p>We're still filling the boxes. Leave an email and you'll be the first to be disappointed.</p>
-  <form class="signup" onsubmit="event.preventDefault();this.querySelector('[data-done]').hidden=false;this.querySelector('input').value=''">
-    <label for="su-email">Your email</label>
-    <div class="row"><input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@example.co.uk"><button class="btn" type="submit">Warn me at launch</button></div>
-    <p class="fine">One email when we launch. Maybe one more if we think of a joke. Unsubscribe any time.</p>
-    <p class="done" data-done hidden role="status">You're on the list. Lower your expectations.</p>
-  </form>
+  <div class="soon-top">
+    <p class="eyebrow">Not on sale yet</p>
+    <h2 id="soon-h">Coming soon. <span>Unfortunately.</span></h2>
+    <p class="strap">You get what you're given.</p>
+    <ul class="soon-facts"><li><b>60%</b>upcycled shite</li><li><b>100%</b>questionable taste</li><li><b>0</b>things they asked for</li></ul>
+  </div>
+  <div class="soon-body">
+    <p>Steady on. We're still filling the boxes. Leave an email and you'll be the first to be disappointed.</p>
+    <form class="signup" onsubmit="event.preventDefault();this.querySelector('[data-done]').hidden=false;this.querySelector('input').value=''">
+      <label for="su-email">Your email</label>
+      <div class="row"><input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@example.co.uk"><button class="btn" type="submit">Warn me at launch</button></div>
+      <p class="fine">One email when we launch. Maybe one more if we think of a joke. Unsubscribe any time.</p>
+      <p class="done" data-done hidden role="status">You're on the list. Lower your expectations.</p>
+    </form>
+    <form method="dialog" class="soon-skip"><button>Let me look round first</button></form>
+  </div>
 </dialog>
 <script>
 (function(){var d=document.getElementById('soon');if(!d||!d.showModal)return;
-document.addEventListener('click',function(e){var t=e.target.closest('[data-soon]');if(t){e.preventDefault();d.showModal();return}
-if(e.target===d)d.close()});})();
+document.addEventListener('click',function(e){var t=e.target.closest('[data-soon]');if(t){e.preventDefault();if(!d.open)d.showModal();return}
+if(e.target===d)d.close()});
+// Ved, 24 Nov: it also opens by itself, once, on the first page of a visit. Closing it lets people look round.
+var auto=d.getAttribute('data-auto');if(!auto||auto==='never')return;
+try{if(auto==='visit'){if(sessionStorage.getItem('udSoonSeen'))return;sessionStorage.setItem('udSoonSeen','1')}}catch(e){}
+setTimeout(function(){if(!d.open)d.showModal()},700);})();
+</script>
+<script>
+(function(){var spots=document.querySelectorAll('[data-post-countdown]');if(!spots.length)return;
+function ukNow(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hour12:false})
+.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+return{dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),y:+p.year,m:+p.month-1,d:+p.day,at:Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)}}
+function tick(){var now=ukNow(),cut=Date.UTC(now.y,now.m,now.d+(3-now.dow+7)%7,17,0,0);if(cut<=now.at)cut+=7*864e5;
+var mins=Math.floor((cut-now.at)/6e4),d=Math.floor(mins/1440),h=Math.floor(mins%1440/60),m=mins%60,parts=[];
+if(d)parts.push(d+(d===1?' day':' days'));if(d||h)parts.push(h+(h===1?' hour':' hours'));parts.push(m+(m===1?' minute':' minutes'));
+spots.forEach(function(el){el.textContent=(el.getAttribute('data-template')||'[time]').replace('[time]',parts.join(' '));el.hidden=false})}
+try{tick();setInterval(tick,30000)}catch(e){}})();
 </script>
 
 </body>

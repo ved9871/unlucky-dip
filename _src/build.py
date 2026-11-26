@@ -43,7 +43,9 @@ PAGES = [  # (file, nav label)
 ]
 
 # Prices and postage. Working numbers until Ved and Scott fix them.
-PRICE_S, PRICE_B, PRICE_A, POST = "£18.99", "£27.99", "£59.99", "£4.70"
+PRICE_S, PRICE_B, PRICE_A = "£18.99", "£27.99", "£59.99"
+# Scott, 24 Nov: say "postage and packaging", and it goes up with the box. He may raise the top one to £7.99.
+PP_S, PP_B, PP_A = "£4.99", "£6.10", "£7.60"
 
 # Scott, 17 Nov: boxes go out once a week. Order by 5pm Wednesday, posted Thursday.
 # Do not promise the day it arrives: that depends on the Royal Mail service bought.
@@ -65,8 +67,8 @@ FAQ = [
      "You are paying for the laugh, and we say so before you pay."),
     ("Can I make it personal?",
      "Yes. When you order we ask who it's for, what they're shite at and how harsh we can be, and we aim the insults. "
-     "Or hit Randomise and take pot luck. There are things we won't joke about, and "
-     "<a href=\"small-print.html#jokes\">the list is here</a>."),
+     "Or hit Randomise and take pot luck. We keep it to the kind of thing friends say to each other's faces. "
+     "<a href=\"small-print.html#jokes\">How far we go</a>."),
     ("I'm out of gift ideas.",
      "Good. Stop having them. Gift ideas are how you ended up buying your dad socks again. You pick a size, we take the decision, "
      "and they get what they're given. If it's rubbish, just blame us."),
@@ -76,8 +78,13 @@ FAQ = [
     ("What is a Ninja Box?",
      "The same shite in a plain box, with our name nowhere on the outside, at no extra cost. They won't know what it is until it's open. "
      "<a href=\"ninja.html\">Meet the Ninja Box</a>."),
+    # Scott, 25 Nov.
+    ("What is a Nice Box?",
+     "A Shitebox with the insults taken out. A big box of pleasant, random things, for someone you actually like or someone who's had enough this year. "
+     f"Around {PCT} of it is still upcycled from charity shops, so it does the same good. Big size only. "
+     "<a href=\"order.html?box=big&amp;nice=1\">Make it a Nice Box</a>."),
     ("What is The Absolute Shite?",
-     f"The big one, at {PRICE_A}. A numbered limited edition, your name in the <a href=\"hall-of-fame.html\">Hall of Fame</a>, "
+     f"The big one, at {PRICE_A}. A numbered limited edition, your name in the <a href=\"hall-of-fame.html\">Absolute Shite Hall of Fame</a>, "
      "a limited edition membership card, and 10% of the price goes to charity. Yes, it's a lot. That's rather the point."),
     ("What is Box Scan?",
      "Every box has a place to scan. Scan it once the box is open and we explain ourselves, item by item. "
@@ -115,6 +122,10 @@ SMALL_FULL = [
       f"Around {PCT} of the items we send are upcycled in this way. That is an average across the boxes we send. Your box may have more or fewer. "
       "The box itself and the packaging are new.",
       "Nothing that could be a hygiene risk is ever second-hand. Everything is checked and sent intact and safe, if not useful."]),
+    # Scott, 20 and 24 Nov.
+    ("hand-crafted", "Hand-crafted bits",
+     ["Some parts of a Shitebox are made or finished by hand. So the cutting may not be straight and the ink may not be even. "
+      "That is how it is made. It is not a fault."]),
     ("charities", "The charities",
      ["We buy stock from charity shops, including British Heart Foundation, Mind, YMCA, Oxfam, St Barnabas and Age UK. "
       "The money we spend in their shops is how your order supports them.",
@@ -122,35 +133,35 @@ SMALL_FULL = [
       "we do not promise a donation per box."]),
     ("absolute", "The Absolute Shite",
      ["The Absolute Shite is a numbered limited edition. Each edition has its own sticker on the box and comes with a limited edition membership card.",
-      "10% of the price you pay for an Absolute Shite, not counting postage, is given to charity. The charity will be named here, "
+      "10% of the price you pay for an Absolute Shite, not counting postage and packaging, is given to charity. The charity will be named here, "
       "with proof of what has been given, before the box goes on sale.",
       "Buying one puts a name of your choosing in the <a href=\"hall-of-fame.html\">Absolute Shite Hall of Fame</a> for that year. "
       "It is your choice. Say no at the checkout, or ask us later, and we leave it off or take it down."]),
     ("paying", "Prices and paying",
-     ["Prices are in pounds. Postage is shown next to the price and again before you pay. We take payment when you order."]),
-    ("delivery", "Postage and delivery",
-     [f"UK postage is {POST} a box, sent Royal Mail tracked, and is added to the price at the checkout. We do not post outside the UK.",
+     ["Prices are in pounds. Postage and packaging is shown next to the price and again before you pay. We take payment when you order."]),
+    ("delivery", "Postage, packaging and delivery",
+     [f"UK postage and packaging is {PP_S} for The Little Shite, {PP_B} for The Big Shite and {PP_A} for The Absolute Shite. "
+      "Boxes are sent Royal Mail tracked, and the charge is added to the price at the checkout. We do not post outside the UK.",
       "We pack and post once a week. Orders placed by 5pm on a Wednesday are posted that Thursday. Orders placed after that are posted the Thursday after.",
       "If your box has not arrived within 30 days of your order, tell us and we will send another or refund you in full."]),
     ("ninja", "Ninja Box",
      ["Boxes are branded on the outside as standard. A Ninja Box is sent in a plain box with no Shitebox or unluckydip.com branding on the outside. "
       "The contents are the same and it costs no more."]),
+    # Scott, 25 Nov.
+    ("nice", "Nice Box",
+     ["A Nice Box is The Big Shite with the insults left out: pleasant, random items and no jokes at anyone's expense. "
+      f"It comes in the big size only and costs the same. Around {PCT} of what is in it is still upcycled from charity shops."]),
     ("personal", "Making it personal",
      ["Telling us about the person getting the box is optional, and so is every question. If you do, we ask you to tick a box to say we may use your answers. "
       "We use them to write the jokes for that box, and for nothing else.",
       "A person chooses what goes in your box. We use AI software to help write the jokes, and a person reads every one before it is packed.",
       "What we do with your answers, and how long we keep them, is in the <a href=\"privacy.html\">privacy policy</a>."]),
-    ("jokes", "What we will and won't joke about",
-     ["We take the mickey. We don't pick on people. So there are rules.",
-      "<p><b>Fair game:</b></p><ul><li>What you tell us they're shite at, and what they think they're great at.</li>"
-      "<li>Their habits, hobbies and taste.</li><li>Their driving, cooking, timekeeping, dancing and football team.</li>"
-      "<li>Their age, gently, if you tell us.</li></ul>",
-      "<p><b>Off limits, always:</b></p><ul><li>Race, ethnicity or nationality.</li><li>Religion or belief.</li>"
-      "<li>Sexuality or gender identity.</li><li>Disability, illness or mental health.</li><li>Weight, body or looks.</li>"
-      "<li>Pregnancy or fertility.</li><li>Someone who has died.</li><li>Money troubles.</li>"
-      "<li>Anything sexual, threatening or to do with children.</li></ul>",
-      "That holds even if you ask us to, and even if you say they'd find it funny. We can't check, and they didn't agree to it.",
-      "If your answers include any of it, we leave it out and delete it. We may tone a request down and still send the box. "
+    # Scott, 25 Nov: the "what we will and won't joke about" lists come off the site. This short section replaces them.
+    ("jokes", "How far we go",
+     ["We take the mickey. We don't pick on people. The jokes are the kind friends make to each other's faces, and they are aimed at "
+      "what you tell us: what they're shite at, what they think they're great at, their habits, their taste, their age and, within reason, their looks.",
+      "A person reads every joke before it is packed. If something looks like it would hurt and not just sting, we leave it out or tone it down, "
+      "and still send the box. If they are having a rough time, say so and we go easy. Or make it a Nice Box.",
       "If we can't use any of what you sent, we tell you, and you can have a box without the personal jokes or your money back."]),
     ("not-so-shite", "Not So Shite",
      ["The things on the Not So Shite pages are not ours and we do not sell them. They are other shops' products that we think are good. "
@@ -199,8 +210,8 @@ def footer(short=True):
   <div class="wrap">
     <div><a class="wordmark" href="index.html">{BRAND}<small>Home of Shitebox</small></a><p>Making gift giving worse. On purpose.</p><img class="tape" src="../assets/brand/unlucky-dip-tape.svg" alt="Parcel tape that reads: beware, crap inside. unluckydip.com"></div>
     <div><h4>Shop</h4><ul><li><a href="index.html#boxes">The Little Shite</a></li><li><a href="index.html#boxes">The Big Shite</a></li><li><a href="hall-of-fame.html">The Absolute Shite</a></li><li><a href="ninja.html">Ninja Box</a></li><li><a href="merch.html">Merch</a></li><li><a href="not-so-shite.html">Not So Shite</a></li><li><a href="scan.html">Box Scan</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="small-print.html#jokes">What we won't joke about</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-    <div><h4>Follow</h4><ul><li><a href="#">TikTok</a></li><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="wtf.html">WTF is Shitebox?</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="small-print.html">The small print</a></li><li><a href="small-print.html#jokes">How far we go</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.tiktok.com/@unluckydip.com" rel="noopener">TikTok</a></li><li><a href="https://www.youtube.com/@UnluckyDipcom" rel="noopener">YouTube</a></li><li><a href="https://www.linkedin.com/company/unluckydip-com/" rel="noopener">LinkedIn</a></li></ul></div>
   </div>
   {small}
   <div class="wrap legal">Shitebox is a product of {BRAND}. UK only. {PREVIEW}</div>
@@ -222,25 +233,37 @@ def small_full_html():
     return "\n    ".join(out)
 
 
-PREVIEW = "Design preview, 17 November 2026. Nothing is for sale yet and the prices are working numbers."
+PREVIEW = "Design preview, 26 November 2026. Nothing is for sale yet and the prices are working numbers."
 
 # Scott, 11 Nov: "Not on sale yet" is no longer a section. It pops up when someone tries to buy.
-SOON = """<dialog class="soon" id="soon" aria-labelledby="soon-h">
+# Ved, 24 Nov: it is now the "coming soon" pop-up as well, and opens by itself on the first page of a visit.
+SOON = """<dialog class="soon" id="soon" aria-labelledby="soon-h" data-auto="visit">
   <form method="dialog"><button class="x" aria-label="Close">Close</button></form>
-  <p class="eyebrow">Not on sale yet</p>
-  <h2 id="soon-h">Steady on.</h2>
-  <p>We're still filling the boxes. Leave an email and you'll be the first to be disappointed.</p>
-  <form class="signup" onsubmit="event.preventDefault();this.querySelector('[data-done]').hidden=false;this.querySelector('input').value=''">
-    <label for="su-email">Your email</label>
-    <div class="row"><input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@example.co.uk"><button class="btn" type="submit">Warn me at launch</button></div>
-    <p class="fine">One email when we launch. Maybe one more if we think of a joke. Unsubscribe any time.</p>
-    <p class="done" data-done hidden role="status">You're on the list. Lower your expectations.</p>
-  </form>
+  <div class="soon-top">
+    <p class="eyebrow">Not on sale yet</p>
+    <h2 id="soon-h">Coming soon. <span>Unfortunately.</span></h2>
+    <p class="strap">You get what you're given.</p>
+    <ul class="soon-facts"><li><b>60%</b>upcycled shite</li><li><b>100%</b>questionable taste</li><li><b>0</b>things they asked for</li></ul>
+  </div>
+  <div class="soon-body">
+    <p>Steady on. We're still filling the boxes. Leave an email and you'll be the first to be disappointed.</p>
+    <form class="signup" onsubmit="event.preventDefault();this.querySelector('[data-done]').hidden=false;this.querySelector('input').value=''">
+      <label for="su-email">Your email</label>
+      <div class="row"><input id="su-email" name="email" type="email" required autocomplete="email" placeholder="you@example.co.uk"><button class="btn" type="submit">Warn me at launch</button></div>
+      <p class="fine">One email when we launch. Maybe one more if we think of a joke. Unsubscribe any time.</p>
+      <p class="done" data-done hidden role="status">You're on the list. Lower your expectations.</p>
+    </form>
+    <form method="dialog" class="soon-skip"><button>Let me look round first</button></form>
+  </div>
 </dialog>
 <script>
 (function(){var d=document.getElementById('soon');if(!d||!d.showModal)return;
-document.addEventListener('click',function(e){var t=e.target.closest('[data-soon]');if(t){e.preventDefault();d.showModal();return}
-if(e.target===d)d.close()});})();
+document.addEventListener('click',function(e){var t=e.target.closest('[data-soon]');if(t){e.preventDefault();if(!d.open)d.showModal();return}
+if(e.target===d)d.close()});
+// Ved, 24 Nov: it also opens by itself, once, on the first page of a visit. Closing it lets people look round.
+var auto=d.getAttribute('data-auto');if(!auto||auto==='never')return;
+try{if(auto==='visit'){if(sessionStorage.getItem('udSoonSeen'))return;sessionStorage.setItem('udSoonSeen','1')}}catch(e){}
+setTimeout(function(){if(!d.open)d.showModal()},700);})();
 </script>"""
 
 # ---- Not So Shite and Wear Shite: the products ----
@@ -380,7 +403,25 @@ def wear_cards():
         for i, (art, name, line, price) in enumerate(WEAR))
 
 
-WA = ('<a class="wa" href="https://wa.me/447000000000?text=Hi%20unluckydip.com" aria-label="Chat on WhatsApp">'
+# Scott, 20 Nov: "next shipment leaves in X days", with a countdown. The cut-off is 5pm on Wednesday, UK time.
+COUNTDOWN = ('<span class="countdown" data-post-countdown '
+             'data-template="Order in the next [time] to be in this Thursday\'s post." hidden></span>')
+COUNTDOWN_JS = """<script>
+(function(){var spots=document.querySelectorAll('[data-post-countdown]');if(!spots.length)return;
+function ukNow(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hour12:false})
+.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+return{dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),y:+p.year,m:+p.month-1,d:+p.day,at:Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)}}
+function tick(){var now=ukNow(),cut=Date.UTC(now.y,now.m,now.d+(3-now.dow+7)%7,17,0,0);if(cut<=now.at)cut+=7*864e5;
+var mins=Math.floor((cut-now.at)/6e4),d=Math.floor(mins/1440),h=Math.floor(mins%1440/60),m=mins%60,parts=[];
+if(d)parts.push(d+(d===1?' day':' days'));if(d||h)parts.push(h+(h===1?' hour':' hours'));parts.push(m+(m===1?' minute':' minutes'));
+spots.forEach(function(el){el.textContent=(el.getAttribute('data-template')||'[time]').replace('[time]',parts.join(' '));el.hidden=false})}
+try{tick();setInterval(tick,30000)}catch(e){}})();
+</script>"""
+
+# Scott, 20 and 24 Nov: some of the box is made by hand, so say the cutting and the ink won't be perfect.
+HANDNOTE = "Some bits of a Shitebox are hand-crafted, so the cutting and the ink won't be perfect. That isn't a fault. That's us."
+
+WA = ('<a class="wa" href="https://wa.me/447861413412?text=Hi%20unluckydip.com" aria-label="Chat on WhatsApp">'
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>'
       "<span>Ask us. We'll try.</span></a>")
 
@@ -392,7 +433,20 @@ HEAD = """<meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="style.css">"""
 
+def crown(cls):
+    """The crown on the Absolute Shite Hall of Fame (Scott, 25 Nov). Same drawing as the theme's snippets/crown.liquid."""
+    return (f'<svg class="{cls}" viewBox="0 0 200 150" aria-hidden="true" focusable="false">'
+            '<g stroke="#252525" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">'
+            '<path d="M22 118 10 42l44 34 46-62 46 62 44-34-12 76z" fill="#F6C445"/>'
+            '<rect x="18" y="112" width="164" height="26" rx="6" fill="#E0A92E"/>'
+            '<circle cx="10" cy="40" r="9" fill="#F12BA5"/><circle cx="100" cy="14" r="11" fill="#A7F12B"/><circle cx="190" cy="40" r="9" fill="#7845F5"/>'
+            '<circle cx="60" cy="125" r="6" fill="#F12BA5"/><circle cx="100" cy="125" r="6" fill="#7845F5"/><circle cx="140" cy="125" r="6" fill="#A7F12B"/>'
+            '</g></svg>')
+
+
 TOKENS = {
+    "CROWN_HERO": crown("hof-hero-crown"),
+    "CROWN_SCROLL": crown("hof-crown"),
     "HEAD": HEAD,
     "NAV": nav(),
     "NAV_NINJA": nav("ninja.html"),
@@ -411,12 +465,16 @@ TOKENS = {
     "CHARITY_LI": "".join(
         f'<li><img src="../assets/charities/{CHARITY_LOGOS[c][0]}" width="{CHARITY_LOGOS[c][1]}" height="{CHARITY_LOGOS[c][2]}" loading="lazy" alt="{c}"></li>'
         for c in CHARITIES),
-    "SOON": SOON,
+    "SOON": SOON + "\n" + COUNTDOWN_JS,
+    "COUNTDOWN": COUNTDOWN,
+    "HANDNOTE": HANDNOTE,
     "WA": WA,
     "BRAND": BRAND,
     "PCT": PCT,
-    # Postage is on top of these prices and shown beside them (Scott, 12 Nov: "yes, add £4.70 postage").
-    "POST": POST,
+    # Postage and packaging is on top of these prices and shown beside them, per box (Scott, 12 and 24 Nov).
+    "PP_S": PP_S,
+    "PP_B": PP_B,
+    "PP_A": PP_A,
     "PRICE_S": PRICE_S,
     "PRICE_B": PRICE_B,
     "PRICE_A": PRICE_A,

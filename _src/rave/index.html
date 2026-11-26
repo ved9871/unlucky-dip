@@ -19,7 +19,7 @@
       <div class="ctas"><a class="btn" href="#boxes">Shop the shite</a><a class="btn lime" href="wtf.html">WTF is Shitebox?</a></div>
     </div>
     <div class="right">
-      <div class="poster"><div class="burst" aria-hidden="true">From {{PRICE_S}}<small>+ postage</small></div><div class="sb-mark" aria-hidden="true">Shitebox.</div><picture><source srcset="../assets/brand/shitebox-hero-crop.webp" type="image/webp"><img src="../assets/brand/shitebox-hero-crop.jpg" width="960" height="900" alt="A man grinning with both thumbs up beside an open cardboard box."></picture></div>
+      <div class="poster"><div class="burst" aria-hidden="true">From {{PRICE_S}}<small>+ P&amp;P</small></div><div class="sb-mark" aria-hidden="true">Shitebox.</div><picture><source srcset="../assets/brand/shitebox-hero-crop.webp" type="image/webp"><img src="../assets/brand/shitebox-hero-crop.jpg" width="960" height="900" alt="A man grinning with both thumbs up beside an open cardboard box."></picture></div>
       <!-- Scott, 17 Nov: "60% upcycled shite. 100% questionable taste." The claim is about the contents, not the box. -->
       <div class="strip two"><div><b>{{PCT}}</b>upcycled shite</div><div><b>100%</b>questionable taste</div></div>
     </div>
@@ -32,14 +32,16 @@
   <div class="wrap"><div class="head"><h2>Three sizes of disappointment</h2><p>Pick a price. We pick the contents. You don't get a say, and neither do they.</p></div></div>
   <div class="tiers">
     <!-- .size: swap in the real box dimensions once the sample boxes are measured (Scott, 11 Nov). No item counts. -->
-    <article class="tier small"><div><h3>The Little Shite</h3><div class="size">The small one</div></div><div class="price">{{PRICE_S}}<small>+ {{POST}} postage</small></div><ul><li>Some upcycled shite</li><li>Some mundane shite</li><li>Some novelty shite</li><li>One thing they'll keep. Maybe.</li></ul><a class="btn" href="order.html?box=little">Add to basket</a></article>
-    <article class="tier big"><div><h3>The Big Shite</h3><div class="size">The bigger one</div></div><div class="price">{{PRICE_B}}<small>+ {{POST}} postage</small></div><ul><li>More upcycled shite</li><li>More mundane shite</li><li>More novelty shite</li><li>Something nobody can explain</li></ul><a class="btn" href="order.html?box=big">Add to basket</a></article>
+    <article class="tier small"><div><h3>The Little Shite</h3><div class="size">The small one</div></div><div class="price">{{PRICE_S}}<small>+ {{PP_S}} postage and packaging</small></div><ul><li>Some upcycled shite</li><li>Some mundane shite</li><li>Some novelty shite</li><li>One thing they'll keep. Maybe.</li></ul><a class="btn" href="order.html?box=little">Add to basket</a></article>
+    <article class="tier big"><div><h3>The Big Shite</h3><div class="size">The bigger one</div></div><div class="price">{{PRICE_B}}<small>+ {{PP_B}} postage and packaging</small></div><ul><li>More upcycled shite</li><li>More mundane shite</li><li>More novelty shite</li><li>Something nobody can explain</li></ul><a class="btn" href="order.html?box=big">Add to basket</a></article>
     <!-- Scott, 17 Nov: on sale with the other two. The price is there to make The Big Shite look good; what earns it is the experience. -->
-    <article class="tier abs"><span class="soon-tag">Limited edition</span><div><h3>The Absolute Shite</h3><div class="size">The one for show-offs</div></div><div class="price">{{PRICE_A}}<small>+ {{POST}} postage</small></div><ul><li>The most shite we can fit in</li><li>Your name in the <a href="hall-of-fame.html">Hall of Fame</a></li><li>10% of the price goes to charity</li><li>A limited edition membership card</li></ul><a class="btn" href="order.html?box=absolute">Add to basket</a></article>
+    <article class="tier abs"><span class="soon-tag">Limited edition</span><div><h3>The Absolute Shite</h3><div class="size">The one for show-offs</div></div><div class="price">{{PRICE_A}}<small>+ {{PP_A}} postage and packaging</small></div><ul><li>The most shite we can fit in</li><li>Your name in the <a href="hall-of-fame.html">Absolute Shite Hall of Fame</a></li><li>10% of the price goes to charity</li><li>A limited edition membership card</li></ul><a class="btn" href="order.html?box=absolute">Add to basket</a></article>
   </div>
   <div class="disclaimer">Some items are second-hand, rescued from charity shops. Nothing that could be a hygiene risk is ever second-hand. This does not affect your statutory rights.</div>
-  <div class="post-strip"><b>Posted on Thursdays.</b>{{POST_LINE}} If it's for a date, order early.</div>
+  <div class="post-strip"><b>Posted on Thursdays.</b>{{POST_LINE}} If it's for a date, order early. {{COUNTDOWN}}</div>
   <a class="ninja-strip" href="ninja.html"><span>Want to make the shite more of a surprise?</span><b>Make it a Ninja Box</b></a>
+  <!-- Scott, 25 Nov: the Nice Box, for people who want the charity side without the insults. Big size only. -->
+  <a class="ninja-strip nice" href="order.html?box=big&amp;nice=1"><span>Like them too much for all that?</span><b>Make it a Nice Box</b></a>
 </section>
 
 <!-- THE BREAK: one calm colour scheme, no stickers (Scott, 30 Oct and 6 Nov) -->

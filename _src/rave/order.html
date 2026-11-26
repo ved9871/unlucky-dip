@@ -46,9 +46,9 @@
     <fieldset class="step">
       <legend><b>1</b> Pick a size</legend>
       <div class="opts three">
-        <label class="opt lime"><input type="radio" name="box" value="little" data-name="The Little Shite" data-price="{{PRICE_S}}" checked><span class="t">The Little Shite</span><span class="d">The small one.</span><span class="p">{{PRICE_S}}</span></label>
-        <label class="opt pink"><input type="radio" name="box" value="big" data-name="The Big Shite" data-price="{{PRICE_B}}"><span class="t">The Big Shite</span><span class="d">The bigger one.</span><span class="p">{{PRICE_B}}</span></label>
-        <label class="opt purple"><input type="radio" name="box" value="absolute" data-name="The Absolute Shite" data-price="{{PRICE_A}}"><span class="t">The Absolute Shite</span><span class="d">Limited edition. Hall of Fame. 10% to charity.</span><span class="p">{{PRICE_A}}</span></label>
+        <label class="opt lime"><input type="radio" name="box" value="little" data-name="The Little Shite" data-price="{{PRICE_S}}" data-pp="{{PP_S}}" checked><span class="t">The Little Shite</span><span class="d">The small one.</span><span class="p">{{PRICE_S}}</span></label>
+        <label class="opt pink"><input type="radio" name="box" value="big" data-name="The Big Shite" data-price="{{PRICE_B}}" data-pp="{{PP_B}}"><span class="t">The Big Shite</span><span class="d">The bigger one.</span><span class="p">{{PRICE_B}}</span></label>
+        <label class="opt purple"><input type="radio" name="box" value="absolute" data-name="The Absolute Shite" data-price="{{PRICE_A}}" data-pp="{{PP_A}}"><span class="t">The Absolute Shite</span><span class="d">Limited edition. Absolute Shite Hall of Fame. 10% to charity.</span><span class="p">{{PRICE_A}}</span></label>
       </div>
     </fieldset>
 
@@ -92,24 +92,38 @@
         <div class="f"><label for="q-stupid" data-them="Stupidest thing they've ever done?" data-me="Stupidest thing you've ever done?">Stupidest thing they've ever done?</label><input id="q-stupid" name="stupid" autocomplete="off" placeholder="Locked out. Twice. Same day."></div>
         <!-- Scott, 8 Nov: this bit has to stand out. The three cards pulse until one is picked. -->
         <div class="f wide"><span class="lab" id="harsh-lab">How harsh can we be? <em>Pick one</em></span>
-          <div class="lvls" role="radiogroup" aria-labelledby="harsh-lab">
-            <label class="lvl l1"><input type="radio" name="harsh" value="1" data-name="Gentle ribbing"><b>Gentle ribbing</b><span>They'll laugh. Probably.</span></label>
-            <label class="lvl l2"><input type="radio" name="harsh" value="2" data-name="Proper roasting"><b>Proper roasting</b><span>They'll laugh, then go quiet.</span></label>
-            <label class="lvl l3"><input type="radio" name="harsh" value="3" data-name="No mercy"><b>No mercy</b><span>Are you sure you still want to know them?</span></label>
-          </div></div>
+          <!-- Scott, 25 Nov: the Nice Box. No insults, pleasant items, for people who want to support the charities
+               without the mickey-taking. It only comes in the big size, so picking it moves the order to The Big Shite. -->
+          <div class="lvls four" role="radiogroup" aria-labelledby="harsh-lab">
+            <label class="lvl l1"><input type="radio" name="harsh" value="l1" data-name="Gentle ribbing"><b>Gentle ribbing</b><span>They'll laugh. Probably.</span></label>
+            <label class="lvl l2"><input type="radio" name="harsh" value="l2" data-name="Proper roasting"><b>Proper roasting</b><span>They'll laugh, then go quiet.</span></label>
+            <label class="lvl l3"><input type="radio" name="harsh" value="l3" data-name="No mercy"><b>No mercy</b><span>Are you sure you still want to know them?</span></label>
+            <label class="lvl nice"><input type="radio" name="harsh" value="nice" data-name="Nice Box" id="nice"><b>Nice Box</b><span>No insults. Just pleasant, random things.</span><i class="tag">Big size only</i></label>
+          </div>
+          <p class="nice-note" id="nice-note" hidden role="status"></p></div>
         <div class="f wide"><label for="q-else">Tell us anything else</label><textarea id="q-else" name="else" rows="2" placeholder="Anything we should know. Or steer clear of."></textarea>
-          <p class="keepout">Leave out their health, sexuality, religion and race. We don't joke about those, and we'd only have to delete it. <a href="small-print.html#jokes">What we won't joke about</a>.</p></div>
+          <p class="keepout">Keep it to things you'd say to their face. Leave out anything medical or very private: we'd only have to delete it. If they're having a rough time, tell us and we'll go easy. <a href="small-print.html#jokes">How far we go</a>.</p></div>
         <label class="consent wide"><input type="checkbox" id="consent" name="consent"><span>I'm happy for unluckydip.com to use these answers to write the jokes for this box. That's all we use them for. <a href="privacy.html">Privacy policy</a>.</span></label>
         <p class="consent-err wide" id="consent-err" hidden role="alert">Tick the box so we're allowed to use your answers. Or hit Randomise and tell us nothing.</p>
       </div>
     </fieldset>
 
     <!-- Scott, 17 Nov: we only post once a week, and people buying a present need to know before they pay. -->
-    <p class="postday"><b>We post once a week.</b> <span id="postday">Order by 5pm on Wednesday and your box goes in Thursday's post.</span> UK addresses only.</p>
+    <p class="postday"><b>We post once a week.</b> <span id="postday">Order by 5pm on Wednesday and your box goes in Thursday's post.</span> UK addresses only. {{COUNTDOWN}}</p>
+    <!-- Scott, 20 and 24 Nov: say that some of it is made by hand. -->
+    <p class="handnote">{{HANDNOTE}}</p>
+
+    <!-- Scott, 25 Nov: before they pay, tell them in plain words what they have picked and what it means. -->
+    <div class="picked" aria-live="polite">
+      <p class="eyebrow">Before you pay</p>
+      <h2>Here's what you're in for</h2>
+      <p class="picked-line" id="picked-line"></p>
+      <p class="picked-means" id="picked-means"></p>
+    </div>
 
     <div class="tally" aria-live="polite">
       <div><span class="eyebrow">Your order</span><p id="sum">The Little Shite. Loud and proud.</p></div>
-      <div class="pay"><span class="amt"><b id="sum-price">{{PRICE_S}}</b><small>+ {{POST}} postage</small></span><button class="btn" type="button" id="checkout">Go to checkout</button></div>
+      <div class="pay"><span class="amt"><b id="sum-price">{{PRICE_S}}</b><small>+ <span id="sum-pp">{{PP_S}}</span> postage and packaging</small></span><button class="btn" type="button" id="checkout">Go to checkout</button></div>
     </div>
 
   </form>
@@ -124,6 +138,21 @@
   var f=document.getElementById('order'),qs=document.getElementById('qs'),pot=document.getElementById('potluck'),rand=document.getElementById('rand'),random=false;
   var q=new URLSearchParams(location.search);
   ['box','outside'].forEach(function(n){var v=q.get(n),el=v&&f.querySelector('input[name="'+n+'"][value="'+v+'"]');if(el)el.checked=true});
+  // The Nice Box only comes in the big size. ?nice=1 arrives with it picked.
+  var nice=document.getElementById('nice'),niceNote=document.getElementById('nice-note'),big=f.querySelector('input[name=box][value=big]');
+  function sayNice(t){niceNote.textContent=t||'';niceNote.hidden=!t}
+  if(q.get('nice')){nice.checked=true;big.checked=true}
+  // What each choice means, in plain words. Keep in step with the Shopify theme (sections/box-order.liquid, "mean_" settings).
+  var MEANS={
+    box:{little:'a little box',big:'a big box',absolute:'the biggest box we do, numbered, with a name in the Absolute Shite Hall of Fame,'},
+    outside:{loud:'with our name all over the outside',ninja:'with no branding on the outside'},
+    l1:'Inside: upcycled, mundane and novelty shite, with some gentle mickey-taking on top.',
+    l2:'Inside: upcycled, mundane and novelty shite, and a proper roasting to go with it.',
+    l3:"You realise this box will be filled with mundane items and novelty items, and we're going to be as offensive as we can with this random mixture of upcycled tat!",
+    nice:'Inside: only pleasant (yet random) items. No insults.',
+    none:"Inside: upcycled, mundane and novelty shite. You haven't said how harsh to be, so that's up to us.",
+    random:"Inside: upcycled, mundane and novelty shite. You've told us nothing, so we'll aim blind."
+  };
   function setRandom(on){random=on;pot.hidden=!on;qs.hidden=on;rand.setAttribute('aria-pressed',on);rand.hidden=on;update()}
   rand.addEventListener('click',function(){setRandom(true)});
   document.getElementById('unrand').addEventListener('click',function(){setRandom(false);document.getElementById('q-name').focus()});
@@ -131,16 +160,30 @@
   function picked(n){var el=f.querySelector('input[name='+n+']:checked');return el?el.dataset.name:''}
   function update(){
     var b=f.querySelector('input[name=box]:checked'),o=f.querySelector('input[name=outside]:checked'),
-        me=f.querySelector('input[name=who]:checked').value==='me',n=f.elements.name.value.trim(),h=picked('harsh');
+        me=f.querySelector('input[name=who]:checked').value==='me',n=f.elements.name.value.trim(),h=picked('harsh'),
+        hEl=f.querySelector('input[name=harsh]:checked');
     qs.querySelectorAll('[data-them]').forEach(function(l){l.textContent=l.getAttribute(me?'data-me':'data-them')});
     document.getElementById('sum').textContent=b.dataset.name+'. '+o.dataset.name+'. '+(random?'Pot luck.':(me?'For yourself. ':n?'For '+n+'. ':'')+(h?h+'.':'Harshness up to us.'));
+    // The plain-words summary: what they picked, then what that means.
+    document.getElementById('picked-line').textContent="You've picked "+[b.dataset.name,o.dataset.name,random?'Pot luck':h].filter(Boolean).join(', ')+'.';
+    document.getElementById('picked-means').textContent='This means '+MEANS.box[b.value]+' '+MEANS.outside[o.value]+'. '+(random?MEANS.random:(hEl?MEANS[hEl.value]:MEANS.none));
     document.getElementById('sum-price').textContent=b.dataset.price;
+    document.getElementById('sum-pp').textContent=b.dataset.pp;
     if(consent.checked||random)err.hidden=true;
   }
   // The consent tick is needed before we may use the answers. Randomise sends no answers, so it needs no tick.
   document.getElementById('checkout').addEventListener('click',function(){
     if(!random&&!consent.checked){err.hidden=false;consent.focus();return}
     var d=document.getElementById('soon');if(d&&d.showModal)d.showModal();
+  });
+  // Picking the Nice Box moves the order to the big size, and says so. Picking another size afterwards takes it off, and says so.
+  f.addEventListener('change',function(e){
+    var t=e.target;
+    if(t===nice&&nice.checked){
+      if(!big.checked){big.checked=true;sayNice("Nice Box only comes in the big size, so we've changed your box to The Big Shite.")}else sayNice('');
+    }else if(t.name==='box'&&nice.checked&&t!==big){
+      nice.checked=false;sayNice("Nice Box only comes in the big size, so we've taken it off. Pick The Big Shite to have it back.");
+    }else if(t.name==='harsh'){sayNice('')}
   });
   f.addEventListener('input',update);f.addEventListener('change',update);f.addEventListener('submit',function(e){e.preventDefault()});update();
 

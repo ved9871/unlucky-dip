@@ -664,3 +664,120 @@ body.ninja{--night:#150A38;background:var(--night);color:#f4f2ff;--rule:4px soli
 .legal-page table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
 .legal-page th,.legal-page td{border:2px solid var(--ink);padding:.6rem .7rem;text-align:left;vertical-align:top;font-weight:500}
 .legal-page th{background:var(--yellow);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+
+/* ---- Scott's notes of 24 Nov (version 8) ---- */
+/* the countdown to the weekly cut-off */
+.countdown{font-weight:900}
+.countdown[hidden]{display:none}
+/* the hand-crafted note on the order page */
+.handnote{margin:0;padding:.7rem 1.1rem;border:3px dashed var(--ink);background:var(--white);font-weight:700;font-size:.92rem}
+/* "your box": the two arrows throb, like the harshness cards on the order page, so people see they can press them */
+.dip.js .dip-ctl .arrow{animation:throb 1.8s ease-in-out infinite}
+.dip.js .dip-ctl .arrow:last-of-type{animation-delay:-.9s}
+.dip.js .dip-ctl .arrow:hover,.dip.js .dip-ctl .arrow:focus-visible{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.dip.js .dip-ctl .arrow{animation:none}}
+
+/* ---- the Absolute Shite Hall of Fame: the names go on a scroll, as a royal declaration ---- */
+.hof-hero h1{font-size:clamp(3rem,10.5vw,7.5rem);line-height:.88}
+.hof-scroll{background:var(--ink);border-bottom:var(--rule);padding:clamp(2.5rem,6vw,4rem) max(28px,var(--gut))}
+.hof-scroll .scroll{max-width:760px;margin-inline:auto}
+.hof-scroll .rod{position:relative;z-index:1;height:36px;margin-inline:-18px;border:var(--rule);border-radius:999px;background:repeating-linear-gradient(90deg,#D9A93F 0 16px,#C2912E 16px 32px)}
+.hof-scroll .rod::before,.hof-scroll .rod::after{content:"";position:absolute;top:50%;width:22px;height:52px;translate:0 -50%;background:var(--pink);border:var(--rule);border-radius:8px}
+.hof-scroll .rod::before{left:-12px}
+.hof-scroll .rod::after{right:-12px}
+.hof-scroll .parchment{margin-block:-18px;padding:clamp(3rem,7vw,4.5rem) clamp(1.1rem,5vw,3.5rem);background:#F8F0D3;color:var(--ink);border-inline:var(--rule);text-align:center}
+.hof-scroll .decree{margin:0 0 .9rem;font-weight:900;text-transform:uppercase;letter-spacing:.3em;font-size:.72rem}
+.hof-scroll h2{font-size:clamp(2.6rem,9vw,5.2rem);line-height:.9}
+.hof-scroll .year{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:.9rem 0 0;font-family:var(--display);font-size:1.5rem;color:var(--purple)}
+.hof-scroll .year::before,.hof-scroll .year::after{content:"";flex:0 1 5rem;border-top:4px solid var(--ink)}
+.hof-scroll .hear{max-width:34rem;margin:1.1rem auto 0;font-weight:700;font-size:1.05rem}
+.hof-scroll ol{list-style:none;margin:1.75rem 0 0;padding:0}
+.hof-scroll li{display:grid;gap:.25rem;padding:1.1rem 0;border-top:4px double var(--ink)}
+.hof-scroll li:last-child{border-bottom:4px double var(--ink)}
+.hof-scroll li b{font-family:var(--poster);font-weight:400;font-size:clamp(1.9rem,6.5vw,3.3rem);text-transform:uppercase;line-height:1}
+.hof-scroll li span{font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--purple)}
+.hof-scroll li i{font-style:normal;font-weight:600}
+.hof-scroll .note{max-width:32rem;margin:1.5rem auto 0;font-weight:700;font-size:.9rem}
+/* the seal: the logo stays on white, with the colour as a ring round it */
+.hof-scroll .seal{width:84px;height:84px;margin:2.25rem auto .5rem;display:grid;place-items:center;background:var(--white);border:var(--rule);border-radius:50%;box-shadow:0 0 0 9px var(--pink),0 0 0 13px var(--ink);rotate:-8deg}
+.hof-scroll .seal img{width:50px;height:auto}
+.hof-perks .go h2{font-size:clamp(2.4rem,5vw,3.6rem)}
+
+/* ---- the "coming soon" pop-up (Ved and Scott, 24 Nov) ----
+   Opens when the site loads and again whenever someone tries to buy, until the shop is open.
+   It is the old "Not on sale yet" pop-up with the coming-soon message on top: purple band, then the sign-up. */
+dialog.soon{width:min(94vw,620px);max-height:94vh;overflow:auto;padding:0}
+dialog.soon .soon-top{padding:2.7rem 1.5rem 1.35rem;background:var(--purple) url(../assets/bg/splash-purple.webp) center/cover;color:var(--white);border-bottom:var(--rule)}
+dialog.soon .soon-top .eyebrow{color:var(--lime);margin:0 0 .5rem}
+dialog.soon h2{font-size:clamp(2.3rem,8.4vw,4.1rem);line-height:.88;margin:0;color:var(--yellow);text-shadow:.05em .05em 0 var(--ink)}
+dialog.soon h2 span{display:block;color:var(--white)}
+dialog.soon .strap{display:inline-block;margin:.9rem 0 0;background:var(--white);color:var(--ink);border:var(--rule);box-shadow:4px 4px 0 var(--ink);font-family:var(--poster);text-transform:uppercase;font-size:clamp(1.05rem,3.4vw,1.3rem);line-height:1;padding:.35rem .6rem;rotate:-2deg}
+.soon-facts{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 0;padding:0}
+.soon-facts li{padding:.35rem .55rem;background:var(--white);color:var(--ink);border:3px solid var(--ink);font-weight:900;text-transform:uppercase;font-size:.64rem;letter-spacing:.08em;line-height:1.2}
+.soon-facts b{font-family:var(--poster);font-weight:400;font-size:1.1rem;letter-spacing:0;margin-right:.3rem}
+dialog.soon .soon-body{padding:1.2rem 1.5rem 1.3rem}
+dialog.soon .soon-body>p{margin:0 0 .9rem;font-weight:700}
+.soon-skip{margin:.7rem 0 0}
+.soon-skip button{background:none;border:0;padding:0;min-height:44px;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;color:inherit}
+.soon-skip button:hover{background:var(--yellow)}
+@media (max-width:480px){dialog.soon .soon-top{padding:2.6rem 1.1rem 1.1rem}dialog.soon .soon-body{padding:1rem 1.1rem 1.1rem}}
+
+/* ---- version 9: Scott's notes of 25 Nov ---- */
+/* order page: the Nice Box sits beside the three harshness cards, and is the calm one */
+.lvls.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.lvls.four{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.lvls.four{grid-template-columns:1fr}}
+.lvl.nice{background:var(--white)}
+.lvl.nice b{justify-self:start;box-shadow:inset 0 -.2em 0 var(--yellow)}
+.lvl .tag{justify-self:start;margin-top:.35rem;padding:.15rem .45rem;border:2px solid var(--ink);background:var(--yellow);font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.6rem}
+.nice-note{margin:.75rem 0 0;padding:.6rem .8rem;border:3px solid var(--ink);background:var(--yellow);font-weight:800}
+.nice-note[hidden]{display:none}
+/* order page: what they have picked, in plain words, before they pay */
+.picked{padding:1.25rem;border:var(--rule);background:var(--white);box-shadow:8px 8px 0 var(--pink)}
+.picked .eyebrow{margin-bottom:.4rem}
+.picked h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.7rem}
+.picked-line{margin:0 0 .5rem;font-family:var(--display);font-size:1.15rem;line-height:1.2}
+.picked-means{margin:0;font-weight:700;font-size:1.02rem;max-width:60rem}
+/* home: the calm strip for the Nice Box */
+.ninja-strip.nice{background:var(--white);color:var(--ink)}
+.ninja-strip.nice b{color:var(--ink);box-shadow:inset 0 -.2em 0 var(--yellow)}
+.ninja-strip.nice:hover b{color:var(--purple)}
+/* after the scan: the black and yellow blocks under each charity's logo roll slowly, without moving the signs */
+.yb-charity .signs li::after{background-size:28px 100%;animation:awning 3.5s linear infinite}
+@keyframes awning{to{background-position:28px 0}}
+@media (prefers-reduced-motion:reduce){.yb-charity .signs li::after{animation:none}}
+
+/* ---- the Absolute Shite Hall of Fame, made epic: crown, gold rays, ribbon, ranks, titles, seal ---- */
+.hof-hero.royal{background:var(--purple) radial-gradient(circle at 86% 30%,rgba(246,196,69,.55) 0,rgba(246,196,69,0) 42%)}
+.hof-hero.royal .wrap{display:grid;grid-template-columns:1fr auto;gap:clamp(1rem,4vw,3rem);align-items:center}
+.hof-hero-crown{width:clamp(130px,22vw,280px);height:auto;rotate:10deg;filter:drop-shadow(8px 8px 0 var(--ink))}
+@media (max-width:760px){.hof-hero.royal .wrap{grid-template-columns:1fr}.hof-hero-crown{display:none}}
+.hof-royal{position:relative;overflow:hidden;padding-top:clamp(6.5rem,13vw,9.5rem);background:radial-gradient(circle at 50% 14rem,#4A2FA8 0,#231748 44%,var(--ink) 100%)}
+.hof-royal::before{content:"";position:absolute;left:50%;top:14rem;width:1800px;height:1800px;margin:-900px 0 0 -900px;background:repeating-conic-gradient(rgba(246,196,69,.2) 0 5deg,rgba(246,196,69,0) 5deg 10deg);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,0) 60%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,0) 60%);animation:rays 120s linear infinite;pointer-events:none}
+@keyframes rays{to{rotate:360deg}}
+.hof-royal .scroll{position:relative}
+.hof-crown{position:absolute;left:50%;top:0;z-index:2;width:clamp(120px,22vw,190px);height:auto;margin-left:calc(clamp(120px,22vw,190px) / -2);translate:0 -74%;filter:drop-shadow(6px 6px 0 var(--ink));animation:crown 3.6s ease-in-out infinite alternate}
+@keyframes crown{from{rotate:-3deg}to{rotate:3deg}}
+.hof-royal .parchment{position:relative;z-index:0;padding-top:clamp(4.2rem,9vw,5.5rem);background:#F8F0D3 radial-gradient(ellipse at 50% 0,#FFFBEA 0,rgba(255,251,234,0) 62%);outline:3px double #B4862F;outline-offset:-16px}
+.hof-royal .decree{display:inline-block;position:relative;margin:0 0 1.3rem;padding:.6rem 1.5rem;background:var(--pink);color:#fff;border:var(--rule);box-shadow:5px 5px 0 var(--ink);letter-spacing:.24em;font-size:.78rem}
+.hof-royal .decree::before,.hof-royal .decree::after{content:"";position:absolute;top:9px;z-index:-1;width:30px;height:100%;background:#B81A7C}
+.hof-royal .decree::before{left:-24px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+.hof-royal .decree::after{right:-24px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.hof-royal h2{font-size:clamp(2.8rem,10vw,6rem);text-shadow:.045em .045em 0 #E9B93F}
+.hof-royal .year{margin-top:1.1rem}
+.hof-royal .year span{display:inline-grid;place-items:center;min-width:5.4rem;padding:.3rem 1rem;background:#F6C445;color:var(--ink);border:var(--rule);border-radius:999px;box-shadow:4px 4px 0 var(--ink)}
+.hof-royal .year::before,.hof-royal .year::after{border-top-color:#B4862F}
+.hof-royal ol{counter-reset:rank;margin-top:2rem;text-align:left}
+.hof-royal li{counter-increment:rank;grid-template-columns:auto 1fr;column-gap:clamp(.8rem,3vw,1.4rem);align-items:center;padding:1.2rem .25rem}
+.hof-royal li::before{content:counter(rank,upper-roman);grid-row:1 / span 4;display:grid;place-items:center;width:clamp(3.1rem,10vw,4.6rem);aspect-ratio:1;background:#F6C445;border:var(--rule);border-radius:50%;box-shadow:4px 4px 0 var(--ink);font-family:var(--poster);font-size:clamp(1.3rem,4.4vw,2rem);line-height:1}
+.hof-royal li>*{grid-column:2}
+.hof-royal li em{font-style:normal;font-weight:900;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;color:#8A5A00}
+.hof-royal li b{font-size:clamp(2rem,6.6vw,3.5rem)}
+.hof-royal .seal-wrap{position:relative;width:110px;height:150px;margin:2.6rem auto 0}
+.hof-royal .seal-wrap .tail{position:absolute;top:62px;width:28px;height:84px;background:var(--pink);border:var(--rule);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+.hof-royal .seal-wrap .tail:first-child{left:22px;rotate:12deg}
+.hof-royal .seal-wrap .tail:nth-child(2){right:22px;rotate:-12deg}
+.hof-royal .seal{position:absolute;left:3px;top:0;width:104px;height:104px;margin:0}
+.hof-royal .seal img{width:60px}
+.hof-royal .signed{margin:.4rem 0 0;font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:.66rem}
+@media (prefers-reduced-motion:reduce){.hof-royal::before,.hof-crown{animation:none}}
