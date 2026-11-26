@@ -295,6 +295,14 @@ ART = {
     "cap": '<path d="M46 104a52 50 0 0 1 104 0z" fill="#fff"/><path d="M148 104h30q10 0 6 9l-4 7q-16-9-36-7z" fill="#fff"/>' + _thumb(80, 64, 34),
     "beanie": '<circle cx="100" cy="40" r="11" fill="#fff"/><path d="M52 108a48 58 0 0 1 96 0z" fill="#fff"/><rect x="44" y="104" width="112" height="30" rx="6" fill="#fff"/>' + _thumb(84, 64, 32),
     "tote": '<path d="M76 62V44a24 24 0 0 1 48 0v18" fill="none"/><rect x="54" y="62" width="92" height="80" fill="#fff"/>' + _thumb(79, 82, 42),
+    # Scott's main products, 26 Nov: the builders mug, the tea towel and the towel
+    "mug": '<path d="M52 46h78v70a16 16 0 0 1-16 16H68a16 16 0 0 1-16-16z" fill="#fff"/><path d="M130 62h10a20 20 0 0 1 0 40h-10"/>'
+           '<path d="M78 32q-8-9 0-18M104 32q-8-9 0-18"/>' + _thumb(73, 70, 36),
+    "teatowel": '<path d="M36 30h128"/><path d="M62 30h76v104H62z" fill="#fff"/><path d="M62 112h76M62 122h76"/>' + _thumb(81, 50, 38),
+    "towel": '<rect x="40" y="90" width="120" height="42" rx="14" fill="#fff"/><rect x="48" y="48" width="104" height="42" rx="14" fill="#fff"/>'
+             '<path d="M40 112h22M138 112h22"/>' + _thumb(85, 55, 30),
+    # an item whose design is still to come: our thumbs-down on its own
+    "thumb": _thumb(64, 46, 72),
 }
 
 # Not So Shite (meeting of 14 Nov, and Scott's voice note): other shops' products that we think are good.
@@ -345,13 +353,46 @@ NSS = [
 ]
 
 # Wear Shite (Scott's voice note, 14 Nov): our merch. Our logo and our lines on clothes, printed to order.
-WEAR = [  # (art, name, one line, working price)
-    ("tee", "The Thumbs-Down Tee", "The logo. On your chest. Says it all.", "£19.99"),
-    ("hoodie", "You Get What You're Given Hoodie", "Warm. Smug. Has a pocket for your hands.", "£34.99"),
-    ("sweat", "Sarcastic And Superb Sweatshirt", "For people who are both, or think they are.", "£29.99"),
-    ("cap", "Just Blame Us Cap", "Wear it when the present goes badly.", "£16.99"),
-    ("beanie", "Can't Be Arsed Beanie", "For bad hair days and bad attitudes.", "£14.99"),
-    ("tote", "Nifty At Being Thrifty Tote", "For carrying shite home from charity shops.", "£12.99"),
+# Scott's range and prices, 26 Nov (his file "V2 Contrado product list and prices", agreed by Ved). All made by Contrado.
+# His rules: nothing under about £10, no underwear (it would clash with Oddballs), and no baseball cap.
+# His three main products come first, then the rest by price. Only five items have a name and a line so far;
+# the rest carry a plain name and the stand-in line until Scott has designed them.
+SOON_LINE = "Design on its way."
+WEAR = [  # (art, name, one line, Scott's price, Contrado's name for it)
+    ("mug", "Builders Mug", SOON_LINE, "£14.99", "Builders Mugs"),
+    ("teatowel", "Tea Towel", SOON_LINE, "£17.99", "Tea Towels"),
+    ("towel", "Towel", SOON_LINE, "£24.99", "Towels"),
+    ("thumb", "Poster", SOON_LINE, "£9.99", "Paper Posters"),
+    ("thumb", "Greetings Card", SOON_LINE, "£9.99", "Greetings Cards"),
+    ("thumb", "Sticker Sheet", SOON_LINE, "£9.99", "Stickers Sheets"),
+    ("thumb", "Postcards", SOON_LINE, "£9.99", "Postcards"),
+    ("thumb", "Fridge Magnet", SOON_LINE, "£9.99", "Photo Fridge Magnet"),
+    ("thumb", "Coasters", SOON_LINE, "£11.99", "Coasters"),
+    ("thumb", "Sew-On Patch", SOON_LINE, "£11.99", "Sew on Patches"),
+    ("thumb", "Mouse Mat", SOON_LINE, "£14.99", "Mousepad"),
+    ("thumb", "Gift Wrap", SOON_LINE, "£14.99", "Gift Wrap"),
+    ("mug", "Travel Mug", SOON_LINE, "£19.99", "Travel Mug"),
+    ("tote", "Nifty At Being Thrifty Tote", "For carrying shite home from charity shops.", "£19.99", "The Tote"),
+    ("thumb", "Bar Runner", SOON_LINE, "£19.99", "Bar Runner Mat"),
+    ("socks", "Socks", SOON_LINE, "£24.99", "Socks"),
+    ("tote", "Fold-Away Shopping Bag", SOON_LINE, "£24.99", "Parachute Shopping Bag"),
+    ("thumb", "Beer Glass", SOON_LINE, "£24.99", "Beer Glass"),
+    ("mug", "Bone China Mug", SOON_LINE, "£24.99", "Bone China Mug"),
+    ("tee", "Women's Cut And Sew T-Shirt", SOON_LINE, "£24.99", "Ladies Cut and Sew T Shirt"),
+    ("thumb", "Bandana", SOON_LINE, "£24.99", "Bandana"),
+    ("thumb", "Flip Flops", SOON_LINE, "£26.99", "Flip Flops"),
+    ("thumb", "Apron", SOON_LINE, "£26.99", "Aprons"),
+    ("thumb", "Hot Water Bottle", SOON_LINE, "£26.99", "Hot Water Bottle"),
+    ("tee", "Men's Cut And Sew T-Shirt", SOON_LINE, "£28.99", "Mens Cut and Sew T-Shirt"),
+    ("thumb", "Biscuit Tin", SOON_LINE, "£28.99", "Biscuit Tin"),
+    ("tee", "The Thumbs-Down Tee", "The logo. On your chest. Says it all.", "£30.99", "Cut And Sew All Over Print T Shirt"),
+    ("thumb", "Thermal Bottle", SOON_LINE, "£30.99", "Stainless Steel Thermal Bottle"),
+    ("tee", "Men's T-Shirt", SOON_LINE, "£34.99", "Mens T-Shirt"),
+    ("tee", "Women's T-Shirt", SOON_LINE, "£34.99", "Womens T-Shirt"),
+    ("beanie", "Can't Be Arsed Beanie", "For bad hair days and bad attitudes.", "£34.99", "Beanie"),
+    ("thumb", "Bucket Hat", SOON_LINE, "£45.99", "Bucket Hat"),
+    ("sweat", "Sarcastic And Superb Sweatshirt", "For people who are both, or think they are.", "£59.99", "Sweatshirt"),
+    ("hoodie", "You Get What You're Given Hoodie", "Warm. Smug. Has a pocket for your hands.", "£82.99", "Hoodie"),
 ]
 
 
@@ -398,9 +439,9 @@ def wear_cards():
     return "\n      ".join(
         f'<li class="prod c{(i + 1) % 4 + 1}"><div class="art">{_svg(art, name)}</div>'
         f'<div class="body"><h3>{name}</h3><p>{line}</p>'
-        f'<p class="price">{price}<small>+ delivery</small></p>'
+        f'<p class="price">{price}<small>+ postage and packaging</small></p>'
         f'<button class="btn" type="button" data-soon>Add to basket</button></div></li>'
-        for i, (art, name, line, price) in enumerate(WEAR))
+        for i, (art, name, line, price, _contrado) in enumerate(WEAR))
 
 
 # Scott, 20 Nov: "next shipment leaves in X days", with a countdown. The cut-off is 5pm on Wednesday, UK time.
